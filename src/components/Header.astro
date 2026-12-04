@@ -1,6 +1,20 @@
 ---
 import Button from './Button.astro';
 import { event, mainMenu, topSocial, languages } from '../data/site.js';
+
+// Página aberta, para destacar o item correspondente no menu. Compara sem a
+// barra final e ignora links sem destino ('#') e os externos.
+const atual = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const estaAberta = (href) =>
+  typeof href === 'string' && href.startsWith('/') && (href.replace(/\/+$/, '') || '/') === atual;
+
+// Um item do topo também fica destacado quando a página aberta é uma das
+// filhas dele — como no item "O Evento" quando se está em "Propósito".
+const menu = mainMenu.map((item) => ({
+  ...item,
+  aqui: estaAberta(item.href),
+  ativo: estaAberta(item.href) || item.items.some((sub) => estaAberta(sub.href)),
+}));
 ---
 
 <header class="header" id="topo">
@@ -53,9 +67,9 @@ import { event, mainMenu, topSocial, languages } from '../data/site.js';
       <nav class="nav" id="menu-principal" aria-label="Principal" data-menu>
         <ul class="nav__list">
           {
-            mainMenu.map((item) => (
-              <li class="nav__item">
-                <a class="nav__link" href={item.href}>
+            menu.map((item) => (
+              <li class:list={['nav__item', { 'nav__item--ativo': item.ativo }]}>
+                <a class="nav__link" href={item.href} aria-current={item.aqui ? 'page' : undefined}>
                   {item.label}
                   {item.items.length > 0 && (
                     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
@@ -67,7 +81,13 @@ import { event, mainMenu, topSocial, languages } from '../data/site.js';
                   <ul class="submenu">
                     {item.items.map((sub) => (
                       <li>
-                        <a href={sub.href}>{sub.label}</a>
+                        <a
+                          href={sub.href}
+                          class:list={{ 'is-active': estaAberta(sub.href) }}
+                          aria-current={estaAberta(sub.href) ? 'page' : undefined}
+                        >
+                          {sub.label}
+                        </a>
                       </li>
                     ))}
                   </ul>
@@ -76,7 +96,12 @@ import { event, mainMenu, topSocial, languages } from '../data/site.js';
             ))
           }
         </ul>
-        <Button href="/quero-ser-expositor/" size="sm">Quero ser Expositor</Button>
+        <span class="nav__acoes">
+          <Button href="/feira/participe/" variant="green" size="sm" arrow={false}>
+            Quero visitar a feira
+          </Button>
+          <Button href="/quero-ser-expositor/" size="sm">Quero ser Expositor</Button>
+        </span>
       </nav>
     </div>
   </div>
@@ -201,15 +226,15 @@ import { event, mainMenu, topSocial, languages } from '../data/site.js';
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
-    gap: 8px clamp(12px, 1.1vw, 18px);
+    gap: 8px clamp(10px, 0.9vw, 15px);
     margin-left: auto;
   }
 
   .nav__list {
     display: flex;
     flex-wrap: nowrap;
-    gap: 0 clamp(10px, 1.05vw, 17px);
-    font-size: clamp(11px, 0.8vw, 12.5px);
+    gap: 0 clamp(8px, 0.86vw, 14px);
+    font-size: clamp(10.5px, 0.76vw, 12px);
     font-weight: 900;
     letter-spacing: 0.03em;
     text-transform: uppercase;
@@ -220,11 +245,28 @@ import { event, mainMenu, topSocial, languages } from '../data/site.js';
   }
 
   .nav__link {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     min-height: 48px;
     white-space: nowrap;
+  }
+
+  /* Página aberta: item do topo em petróleo, com a barra verde da marca. */
+  .nav__item--ativo > .nav__link {
+    color: var(--petrol);
+  }
+
+  .nav__item--ativo > .nav__link::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 7px;
+    left: 0;
+    height: 4px;
+    background: var(--green);
+    transform: skewX(-35deg);
   }
 
   .nav__link svg {
@@ -277,10 +319,26 @@ import { event, mainMenu, topSocial, languages } from '../data/site.js';
     background: var(--mist);
   }
 
+  /* Página aberta dentro do submenu. */
+  .submenu a.is-active,
+  .submenu a.is-active:hover {
+    background: var(--mint-bg);
+    box-shadow: inset 4px 0 0 var(--green);
+    color: var(--petrol);
+    font-weight: 900;
+  }
+
+  /* Os dois botões andam juntos: no celular viram bloco, um sobre o outro. */
+  .nav__acoes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
   .nav :global(.btn) {
-    padding: 0 clamp(12px, 1.1vw, 18px);
-    font-size: clamp(11px, 0.8vw, 12.5px);
-    letter-spacing: 0.08em;
+    padding: 0 clamp(10px, 0.95vw, 16px);
+    font-size: clamp(10.5px, 0.74vw, 12px);
+    letter-spacing: 0.06em;
     gap: 8px;
     white-space: nowrap;
   }
@@ -336,6 +394,12 @@ import { event, mainMenu, topSocial, languages } from '../data/site.js';
 
     .nav.is-open {
       display: flex;
+    }
+
+    .nav__acoes {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
     }
 
     .nav__list {
