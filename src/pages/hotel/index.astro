@@ -1,0 +1,106 @@
+---
+// Página "Hotéis e Passagens" (menu O Evento).
+// Texto copiado literalmente de expoevtol.com/hotel/ — não reescrever.
+// O logo da Polvani Tours era servido do Wix na origem; aqui vem do próprio site.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopBar from '../../components/TopBar.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Hotéis e Passagens – Expo eVTOL"
+  description="3 a 5 de junho de 2025 - São Paulo (SP) - Brasil"
+>
+  <TopBar />
+  <Header />
+
+  <main>
+    <section class="page">
+      <div class="container page__inner">
+        <h1 class="page__title">Hotéis e Passagens</h1>
+
+        <div class="prose">
+          <p class="prose__figure">
+            <img
+              src="/assets/images/logo-polvani-tours.png"
+              alt="Polvani Tours - viaggi speciali"
+              width="740"
+              height="139"
+              loading="lazy"
+              decoding="async"
+            />
+          </p>
+
+          <p>
+            WhatsApp: <a href="https://wa.me/5511992796871" target="_blank" rel="noopener"
+              >+55 11 99279-6871</a
+            > – Rafael | <a href="https://wa.me/5511995636044" target="_blank" rel="noopener"
+              >+55 11 99563-6044</a
+            > – Andreza<br />
+            e-mail: <a href="mailto:mundogeo@polvani.com.br">mundogeo@polvani.com.br</a><br />
+            Site: <a href="https://www.polvanitours.com.br/" target="_blank" rel="noopener"
+              >www.polvanitours.com.br</a
+            >
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .page {
+    padding: clamp(48px, 6vw, 88px) var(--gutter);
+  }
+
+  .page__inner {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(28px, 3.5vw, 44px);
+    max-width: 900px;
+  }
+
+  .page__title {
+    font-size: clamp(34px, 4.4vw, 54px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+
+  .page__title::after {
+    content: '';
+    display: block;
+    width: 88px;
+    height: 10px;
+    margin-top: 18px;
+    background: var(--green);
+    transform: skewX(-35deg);
+  }
+
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    font-size: clamp(16px, 1.15vw, 18px);
+    line-height: 1.75;
+    color: var(--text);
+  }
+
+  .prose a {
+    color: var(--petrol);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* O logo é uma marca, não uma foto: fica no tamanho em que foi desenhado. */
+  .prose__figure img {
+    width: 100%;
+    max-width: 370px;
+    height: auto;
+  }
+</style>
