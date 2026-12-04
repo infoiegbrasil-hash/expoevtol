@@ -1,0 +1,63 @@
+---
+// Varredura de radar: anéis concêntricos, marcas de rumo e um feixe que gira.
+// O giro é lento de propósito — é pano de fundo, não deve puxar o olho (decorativo).
+const { color = '#44B282', feixe = 'rgba(68, 178, 130, 0.3)', style = '' } = Astro.props;
+const aneis = [52, 94, 136, 178];
+const rumos = Array.from({ length: 12 }, (_, i) => i * 30);
+---
+
+<svg
+  class="shape"
+  aria-hidden="true"
+  viewBox="0 0 400 400"
+  fill="none"
+  stroke={color}
+  stroke-linecap="round"
+  style={style}
+>
+  <g class="radar__feixe">
+    <path d="M200 200V22a178 178 0 0 1 136 63z" fill={feixe} stroke="none"></path>
+  </g>
+
+  {aneis.map((r, i) => <circle cx="200" cy="200" r={r} stroke-width={i === 2 ? 2.4 : 1.4} opacity={i === 2 ? 0.9 : 0.55} />)}
+
+  {
+    rumos.map((a) => (
+      <path
+        d="M200 22v14"
+        stroke-width="2"
+        opacity="0.5"
+        transform={`rotate(${a} 200 200)`}
+      />
+    ))
+  }
+
+  <path d="M200 160v80M160 200h80" stroke-width="1.2" opacity="0.45"></path>
+  <circle cx="200" cy="200" r="5" fill={color} stroke="none"></circle>
+</svg>
+
+<style>
+  .shape {
+    position: absolute;
+    height: auto;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  .radar__feixe {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .radar__feixe {
+      animation: varredura 9s linear infinite;
+    }
+  }
+
+  @keyframes varredura {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+// Rota de voo pontilhada com um eVTOL visto de cima (decorativo).
+const { line = '#005F7E', craft = '#44B282', style = '' } = Astro.props;
+---
+
+<svg class="shape" aria-hidden="true" viewBox="0 0 760 220" fill="none" stroke-linecap="round" style={style}>
+  <path d="M10 190C160 40 380 20 560 90s150 60 190 20" stroke={line} stroke-width="2.5" stroke-dasharray="2 12"></path>
+  <circle cx="10" cy="190" r="7" fill={line}></circle>
+  <circle cx="10" cy="190" r="15" stroke={line} stroke-width="2"></circle>
+  <g transform="translate(392 46) rotate(82) scale(1.5)" fill={craft} stroke={craft} stroke-width="2">
+    <path d="M-14 -12v24M14 -12v24" fill="none"></path>
+    <rect x="-17" y="-2" width="34" height="4" rx="2"></rect>
+    <ellipse cx="0" cy="0" rx="5" ry="14"></ellipse>
+    <g fill="none">
+      <circle cx="-14" cy="-13" r="6"></circle>
+      <circle cx="14" cy="-13" r="6"></circle>
+      <circle cx="-14" cy="13" r="6"></circle>
+      <circle cx="14" cy="13" r="6"></circle>
+    </g>
+  </g>
+</svg>
+
+<style>
+  .shape {
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+  }
+</style>

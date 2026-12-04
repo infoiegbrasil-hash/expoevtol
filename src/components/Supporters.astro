@@ -1,0 +1,308 @@
+---
+import { Image } from 'astro:assets';
+import SectionHeading from './SectionHeading.astro';
+import { supporters, supportSectors } from '../data/site.js';
+
+// Todos os logos de apoio de uma vez, pelo nome do arquivo em site.js.
+const logos = import.meta.glob('../assets/images/apoio/*.png', { eager: true, import: 'default' });
+const logoDe = (file) => {
+  const logo = logos[`../assets/images/apoio/${file}`];
+  if (!logo) throw new Error(`Logo de apoio não encontrado: src/assets/images/apoio/${file}`);
+  return logo;
+};
+
+const porSigla = Object.fromEntries(supporters.map((s) => [s.sigla, s]));
+const setores = supportSectors.map((setor) => ({
+  ...setor,
+  itens: setor.siglas.map((sigla) => {
+    const item = porSigla[sigla];
+    if (!item) throw new Error(`Apoiador não encontrado em site.js: ${sigla}`);
+    return item;
+  }),
+}));
+
+// Rosa dos ventos: marcas a cada 10°, maiores a cada 30°.
+const marcas = Array.from({ length: 36 }, (_, i) => {
+  const ang = (i * 10 * Math.PI) / 180;
+  const grande = i % 3 === 0;
+  const r1 = grande ? 76 : 86;
+  return {
+    x1: 100 + Math.sin(ang) * r1,
+    y1: 100 - Math.cos(ang) * r1,
+    x2: 100 + Math.sin(ang) * 94,
+    y2: 100 - Math.cos(ang) * 94,
+    grande,
+  };
+});
+const rumos = [0, 90, 180, 270].map((g) => {
+  const ang = (g * Math.PI) / 180;
+  return { g: String(g / 10).padStart(2, '0'), x: 100 + Math.sin(ang) * 62, y: 100 - Math.cos(ang) * 62 };
+});
+---
+
+<section class="carta">
+  <svg class="carta__rosa" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="94"></circle>
+    <circle cx="100" cy="100" r="62"></circle>
+    {marcas.map((m) => <line x1={m.x1} y1={m.y1} x2={m.x2} y2={m.y2} class={m.grande ? 'g' : ''} />)}
+    {rumos.map((r) => <text x={r.x} y={r.y}>{r.g}</text>)}
+  </svg>
+
+  <div class="container container--wide carta__inner">
+    <SectionHeading eyebrow="QUEM APOIA" title="Apoio Institucional" />
+
+    <p class="carta__lead">
+      Cada apoiador aparece dentro do setor em que atua, das Forças Armadas que controlam o espaço
+      aéreo às associações que representam a indústria.
+    </p>
+
+    <div class="carta__grade">
+      {
+        setores.map((setor) => (
+          <article class:list={['setor', setor.faixa && 'setor--faixa']}>
+            <h3 class="setor__nome">{setor.nome}</h3>
+            {setor.nota && <p class="setor__nota">{setor.nota}</p>}
+            <ul class="setor__lista">
+              {setor.itens.map((item) => (
+                <li class="plot">
+                  <span class="plot__cruz" aria-hidden="true" />
+                  <span class:list={['chapa', item.dark && 'chapa--escura']}>
+                    <Image src={logoDe(item.file)} alt={item.name} loading="lazy" densities={[1, 2]} />
+                  </span>
+                  <span class="plot__texto">
+                    <strong title={item.name}>{item.sigla}</strong>
+                    <span>{item.role}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .carta {
+    --papel: #e8eff0;
+    --tinta: #1f4e6b;
+    --magenta: #b5287a;
+    position: relative;
+    overflow: hidden;
+    padding: 96px var(--gutter);
+    color: #0e2230;
+    background-color: var(--papel);
+    background-image: linear-gradient(to right, rgba(31, 78, 107, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(31, 78, 107, 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .carta__rosa {
+    position: absolute;
+    top: 20px;
+    right: 48px;
+    width: 252px;
+    height: 252px;
+    fill: none;
+    stroke: var(--magenta);
+    stroke-width: 1;
+    opacity: 0.2;
+    pointer-events: none;
+  }
+
+  .carta__rosa line.g {
+    stroke-width: 2;
+  }
+
+  .carta__rosa text {
+    fill: var(--magenta);
+    stroke: none;
+    font-family: 'Barlow Condensed', var(--font-base);
+    font-size: 15px;
+    text-anchor: middle;
+    dominant-baseline: middle;
+  }
+
+  .carta__inner {
+    position: relative;
+  }
+
+  .carta__lead {
+    max-width: 56ch;
+    margin-top: 18px;
+    color: #3d5666;
+  }
+
+  /* Sem align-items: start, as três molduras do topo terminam na mesma linha. */
+  .carta__grade {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 48px;
+  }
+
+  /* A cidade-sede fecha a carta atravessando a largura toda. */
+  .setor--faixa {
+    grid-column: 1 / -1;
+  }
+
+  .setor--faixa .setor__lista {
+    margin-top: 0;
+  }
+
+  .setor {
+    position: relative;
+    padding: 30px 26px 10px;
+    border: 1.5px dashed rgba(181, 40, 122, 0.55);
+  }
+
+  .setor__nome {
+    display: inline-block;
+    position: absolute;
+    top: -12px;
+    left: 18px;
+    padding: 0 10px;
+    background: var(--papel);
+    font-family: 'Barlow Condensed', var(--font-base);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--magenta);
+  }
+
+  .setor__nota {
+    font-size: 14px;
+    color: #4a6373;
+  }
+
+  .setor__lista {
+    margin-top: 10px;
+  }
+
+  .plot {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid rgba(31, 78, 107, 0.18);
+  }
+
+  .setor__lista li:first-child {
+    border-top: 0;
+  }
+
+  .plot__cruz {
+    position: relative;
+    flex: 0 0 auto;
+    width: 11px;
+    height: 11px;
+  }
+
+  .plot__cruz::before,
+  .plot__cruz::after {
+    content: '';
+    position: absolute;
+    background: var(--tinta);
+    transition: background 0.18s ease;
+  }
+
+  .plot__cruz::before {
+    inset: 5px 0 5px 0;
+    height: 1px;
+  }
+
+  .plot__cruz::after {
+    inset: 0 5px 0 5px;
+    width: 1px;
+  }
+
+  .plot:hover .plot__cruz::before,
+  .plot:hover .plot__cruz::after {
+    background: var(--magenta);
+  }
+
+  /* Logos de tinta branca (ANAC, ABIMDE, MAPA) exigem chapa escura;
+     os demais exigem chapa clara. */
+  .chapa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 112px;
+    height: 68px;
+    padding: 10px;
+    background: var(--white);
+    border: 1px solid rgba(31, 78, 107, 0.22);
+  }
+
+  .chapa--escura {
+    background: #122238;
+    border-color: #122238;
+  }
+
+  .chapa img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .plot__texto {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .plot__texto strong {
+    font-family: 'Barlow Condensed', var(--font-base);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .plot__texto span {
+    font-size: 14px;
+    color: #4a6373;
+  }
+
+  @media (max-width: 1100px) {
+    .carta__grade {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .setor--faixa {
+      grid-column: auto;
+    }
+
+    .carta__rosa {
+      width: 230px;
+      height: 230px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .carta__rosa {
+      display: none;
+    }
+
+    .carta__grade {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    .chapa {
+      width: 92px;
+      height: 56px;
+      padding: 7px;
+    }
+
+    .plot {
+      gap: 12px;
+    }
+  }
+</style>

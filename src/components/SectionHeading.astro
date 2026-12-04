@@ -1,0 +1,54 @@
+---
+// Selo + título de seção. light: para fundos escuros.
+const { eyebrow, title, light = false } = Astro.props;
+---
+
+<div class:list={['heading', { 'heading--light': light }]}>
+  <div class="heading__eyebrow">
+    <span class="heading__mark" aria-hidden="true"></span>
+    <span>{eyebrow}</span>
+  </div>
+  <h2 class="heading__title">{title}</h2>
+</div>
+
+<style>
+  .heading {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .heading__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.24em;
+    color: var(--petrol);
+  }
+
+  .heading__mark {
+    width: 48px;
+    height: 10px;
+    background: var(--green);
+    transform: skewX(-35deg);
+  }
+
+  .heading__title {
+    font-size: clamp(30px, 3.2vw, 44px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+
+  .heading--light .heading__eyebrow {
+    color: var(--mint);
+  }
+
+  .heading--light .heading__title {
+    color: var(--white);
+  }
+</style>

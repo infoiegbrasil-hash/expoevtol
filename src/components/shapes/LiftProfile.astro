@@ -1,0 +1,36 @@
+---
+// Perfil de voo do eVTOL: subida vertical a partir do vertiporto, transição e cruzeiro.
+// É o traço que separa um eVTOL de um avião (decorativo).
+const { line = '#7FD9FF', pad = '#44B282', style = '' } = Astro.props;
+const alturas = [120, 180, 240];
+---
+
+<svg
+  class="shape"
+  aria-hidden="true"
+  viewBox="0 0 540 340"
+  fill="none"
+  stroke={line}
+  stroke-linecap="round"
+  style={style}
+>
+  <!-- Marcas de altitude -->
+  {alturas.map((y) => <path d={`M40 ${y}h26`} stroke-width="2" opacity="0.7" />)}
+
+  <!-- Subida vertical, transição e cruzeiro -->
+  <path d="M84 292V150c0-46 38-84 84-84h368" stroke-width="2.6" stroke-dasharray="2 12"></path>
+
+  <!-- Vertiporto: plataforma e o V da marcação -->
+  <path d="M24 300h120" stroke={pad} stroke-width="5"></path>
+  <path d="M62 262l22 26 22-26" stroke={pad} stroke-width="3"></path>
+  <circle cx="84" cy="292" r="7" fill={pad} stroke="none"></circle>
+</svg>
+
+<style>
+  .shape {
+    position: absolute;
+    height: auto;
+    max-width: none;
+    pointer-events: none;
+  }
+</style>

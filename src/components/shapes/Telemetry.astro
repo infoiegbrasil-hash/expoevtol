@@ -1,0 +1,27 @@
+---
+// Telemetria: alfinete de posição e barras de sinal — os ícones que acompanham
+// uma aeronave rastreada (decorativo).
+const { color = '#44B282', style = '' } = Astro.props;
+const barras = [
+  { x: 128, h: 20 },
+  { x: 148, h: 34 },
+  { x: 168, h: 48 },
+];
+---
+
+<svg class="shape" aria-hidden="true" viewBox="0 0 200 110" fill={color} style={style}>
+  <path
+    fill-rule="evenodd"
+    d="M62 8c-18 0-32 14-32 32 0 24 32 54 32 54s32-30 32-54c0-18-14-32-32-32zm16 26L50 46l12 4 4 12 12-28z"
+  ></path>
+  {barras.map((b) => <rect x={b.x} y={92 - b.h} width="13" height={b.h} rx="3.5" />)}
+</svg>
+
+<style>
+  .shape {
+    position: absolute;
+    height: auto;
+    max-width: none;
+    pointer-events: none;
+  }
+</style>

@@ -1,0 +1,128 @@
+/* Tokens da marca Expo eVTOL */
+:root {
+  --petrol: #005f7e;
+  --petrol-light: #007a9e;
+  --green: #44b282;
+  --navy: #25344e;
+  --ink: #05090f;
+  --white: #ffffff;
+  --mist: #f2f7f9;
+  --line: #d5e2e8;
+  --text: #4a5a6b;
+  --mint: #b9f0d6;
+  --mint-bg: #e3f5ec;
+
+  --font-base: 'Lato', Arial, Helvetica, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --gutter: clamp(20px, 5vw, 80px);
+  --container: 1200px;
+  --container-wide: 1280px;
+  --radius-card: 16px;
+  --shadow-card: 0 14px 34px rgba(37, 52, 78, 0.12);
+  --chamfer: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--navy);
+  background: var(--white);
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+img {
+  display: block;
+  height: auto;
+}
+
+a {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--petrol);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--petrol);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* Utilitários de layout usados por várias seções */
+.container {
+  position: relative;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.container--wide {
+  max-width: var(--container-wide);
+}
+
+.section {
+  position: relative;
+  overflow: hidden;
+  padding: 96px var(--gutter);
+}
+
+.section--mist {
+  background: var(--mist);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

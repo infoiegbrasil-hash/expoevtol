@@ -1,0 +1,469 @@
+---
+// Só o vídeo, no centro de uma moldura de mira, sobre faixas diagonais e os
+// motivos do setor. O iframe do YouTube é carregado ao clicar no play
+// (ver src/scripts/main.js); sem JS, o botão abre o vídeo no YouTube.
+// A capa é servida daqui: nada sai do site antes do clique.
+import { Image } from 'astro:assets';
+import Circuit from './shapes/Circuit.astro';
+import FlightRoute from './shapes/FlightRoute.astro';
+import Radar from './shapes/Radar.astro';
+import DroneIcon from './shapes/DroneIcon.astro';
+import Constellation from './shapes/Constellation.astro';
+import Telemetry from './shapes/Telemetry.astro';
+import { event } from '../data/site.js';
+import capa from '../assets/images/video/capa-video.jpg';
+
+const watchUrl = `https://www.youtube.com/watch?v=${event.youtubeId}`;
+
+// Faixas diagonais do fundo. 'l' é a largura em px; sem cor, a faixa é só o
+// respiro que deixa o fundo aparecer. 'h'/'t' encurtam algumas, para o
+// conjunto não virar um pente regular.
+const faixas = [
+  { l: 54, c: '#15485e', o: 0.75 },
+  { l: 18 },
+  { l: 78, c: '#2e97a8', o: 0.46, h: 74, t: 8 },
+  { l: 42, c: '#44b282', o: 0.62 },
+  { l: 22, c: '#7bd9a5', o: 0.55 },
+  { l: 72 },
+  { l: 34, c: '#15485e', o: 0.85 },
+  { l: 126, c: '#0e3647', o: 0.9 },
+  { l: 20, c: '#44b282', o: 0.85 },
+  { l: 66, c: '#2e97a8', o: 0.44, h: 60, t: 24 },
+  { l: 30 },
+  { l: 96, c: '#44b282', o: 0.36 },
+  { l: 24, c: '#7bd9a5', o: 0.68 },
+  { l: 54, c: '#15485e', o: 0.62 },
+  { l: 24 },
+  { l: 80, c: '#2e97a8', o: 0.32, h: 82 },
+  { l: 16, c: '#44b282', o: 0.72 },
+  { l: 108, c: '#0e3647', o: 0.58 },
+  { l: 32, c: '#7bd9a5', o: 0.34, h: 46, t: 38 },
+  { l: 62, c: '#2e97a8', o: 0.26 },
+];
+
+// Grupo menor na borda direita, para a diagonal não ficar só de um lado.
+const faixasDir = [
+  { l: 46, c: '#2e97a8', o: 0.3, h: 64, t: 18 },
+  { l: 20 },
+  { l: 88, c: '#44b282', o: 0.4 },
+  { l: 18, c: '#7bd9a5', o: 0.55 },
+  { l: 34 },
+  { l: 132, c: '#0e3647', o: 0.7 },
+  { l: 26, c: '#44b282', o: 0.6 },
+];
+
+const estiloFaixa = (f) =>
+  [
+    `width:${f.l}px`,
+    f.c && `background:${f.c}`,
+    f.o && `opacity:${f.o}`,
+    f.h && `height:${f.h}%`,
+    f.t && `margin-top:${f.t}%`,
+  ]
+    .filter(Boolean)
+    .join(';');
+
+// Poeira luminosa: x/y em %, s em px, d é o atraso do cintilar em segundos.
+const poeira = [
+  { x: 16, y: 62, s: 7, d: 0 }, { x: 21, y: 48, s: 4, d: 1.2 },
+  { x: 25, y: 74, s: 9, d: 0.6 }, { x: 29, y: 57, s: 5, d: 2.1 },
+  { x: 33, y: 81, s: 6, d: 1.6 }, { x: 19, y: 86, s: 4, d: 3 },
+  { x: 37, y: 66, s: 8, d: 0.9 }, { x: 41, y: 52, s: 4, d: 2.6 },
+  { x: 27, y: 38, s: 5, d: 1.9 }, { x: 45, y: 78, s: 6, d: 3.4 },
+  { x: 13, y: 71, s: 5, d: 2.3 }, { x: 35, y: 44, s: 3, d: 4 },
+  { x: 49, y: 88, s: 4, d: 1.1 }, { x: 23, y: 92, s: 6, d: 2.8 },
+  { x: 31, y: 28, s: 4, d: 3.6 }, { x: 9, y: 54, s: 4, d: 0.4 },
+  { x: 43, y: 36, s: 3, d: 4.4 }, { x: 53, y: 68, s: 5, d: 2 },
+  { x: 62, y: 18, s: 4, d: 3.1 }, { x: 71, y: 84, s: 5, d: 1.4 },
+  { x: 84, y: 62, s: 4, d: 2.5 }, { x: 78, y: 28, s: 3, d: 3.9 },
+  { x: 90, y: 76, s: 5, d: 0.8 }, { x: 66, y: 46, s: 3, d: 4.6 },
+];
+---
+
+<section class="video" aria-label="Vídeo">
+  <!-- Faixas diagonais: a base do fundo, que se desfaz antes do centro -->
+  <span class="video__faixas" aria-hidden="true">
+    {faixas.map((f) => <i style={estiloFaixa(f)} />)}
+  </span>
+  <span class="video__faixas video__faixas--dir" aria-hidden="true">
+    {faixasDir.map((f) => <i style={estiloFaixa(f)} />)}
+  </span>
+
+  <!-- Motivos do setor, espalhados em volta do centro -->
+  <span class="video__motivos" aria-hidden="true">
+    <Circuit primary="#44B282" secondary="#2E97A8" style="left: -46px; top: 54px; width: 430px; height: 246px; transform: rotate(180deg); opacity: 0.38;" />
+    <Constellation color="#5FD6E8" style="left: 1%; top: 31%; width: 340px; opacity: 0.4;" />
+    <Circuit primary="#2E97A8" secondary="#44B282" style="left: -58px; bottom: 36px; width: 400px; height: 228px; transform: rotate(180deg); opacity: 0.26;" />
+    <FlightRoute line="#5FD6E8" craft="transparent" style="left: -7%; top: 1%; width: 700px; height: 200px; opacity: 0.3; transform: scale(-1, 1);" />
+
+    <Radar color="#5FD6E8" feixe="rgba(95, 214, 232, 0.2)" style="right: -72px; top: 4px; width: 410px; opacity: 0.62;" />
+    <Telemetry color="#7BD9A5" style="right: 4%; top: 22%; width: 124px; opacity: 0.6;" />
+    <FlightRoute line="#7BD9A5" craft="transparent" style="right: -9%; bottom: 5%; width: 740px; height: 214px; opacity: 0.55;" />
+    <Constellation color="#7BD9A5" style="right: 2%; bottom: 16%; width: 250px; opacity: 0.26;" />
+    <Telemetry color="#5FD6E8" style="left: 9%; bottom: 4%; width: 100px; opacity: 0.45;" />
+
+    <span class="boia boia--dir"><DroneIcon color="#44B282" style="position: static; width: 100%;" /></span>
+    <span class="boia boia--esq"><DroneIcon color="#5FD6E8" style="position: static; width: 100%;" /></span>
+    <span class="boia boia--alto"><DroneIcon color="#7BD9A5" style="position: static; width: 100%;" /></span>
+  </span>
+
+  <!-- Poeira luminosa sobre as faixas -->
+  <span class="video__poeira" aria-hidden="true">
+    {poeira.map((g) => <i style={`left:${g.x}%;top:${g.y}%;width:${g.s}px;height:${g.s}px;animation-delay:-${g.d}s`} />)}
+  </span>
+
+  <div class="video__palco">
+    <div class="mira">
+      <span class="mira__fio" aria-hidden="true"></span>
+      <div class="mira__tela" data-video={event.youtubeId}>
+        <Image src={capa} alt="" loading="lazy" widths={[640, 960, 1280]} />
+        <a class="mira__play" href={watchUrl} aria-label="Assistir ao vídeo" data-video-play>
+          <span class="disco" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+          </span>
+        </a>
+      </div>
+      <i class="mira__canto mira__canto--no" aria-hidden="true"></i>
+      <i class="mira__canto mira__canto--ne" aria-hidden="true"></i>
+      <i class="mira__canto mira__canto--so" aria-hidden="true"></i>
+      <i class="mira__canto mira__canto--se" aria-hidden="true"></i>
+    </div>
+  </div>
+</section>
+
+<style>
+  .video {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(72px, 9vw, 130px) var(--gutter) clamp(84px, 10vw, 148px);
+    color: var(--white);
+    background: radial-gradient(135% 118% at 50% 36%, #16516a 0%, #0c3346 46%, #071f2c 100%);
+  }
+
+  /* As faixas sangram para fora dos quatro lados e a máscara as dissolve
+     antes do centro — é o que mantém o vídeo como o ponto mais calmo. */
+  .video__faixas {
+    position: absolute;
+    inset: -18% -14%;
+    z-index: 0;
+    display: flex;
+    align-items: flex-start;
+    transform: skewX(-15deg);
+    -webkit-mask-image: linear-gradient(96deg, #000 0%, #000 17%, rgba(0, 0, 0, 0.5) 39%, rgba(0, 0, 0, 0) 60%);
+    mask-image: linear-gradient(96deg, #000 0%, #000 17%, rgba(0, 0, 0, 0.5) 39%, rgba(0, 0, 0, 0) 60%);
+  }
+
+  .video__faixas--dir {
+    justify-content: flex-end;
+    opacity: 0.75;
+    -webkit-mask-image: linear-gradient(276deg, #000 0%, #000 9%, rgba(0, 0, 0, 0.32) 27%, rgba(0, 0, 0, 0) 48%);
+    mask-image: linear-gradient(276deg, #000 0%, #000 9%, rgba(0, 0, 0, 0.32) 27%, rgba(0, 0, 0, 0) 48%);
+  }
+
+  .video__faixas i {
+    display: block;
+    flex: 0 0 auto;
+    height: 100%;
+  }
+
+  /* Véu central: escurece o miolo para a moldura assentar */
+  .video::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+      62% 58% at 50% 48%,
+      rgba(5, 22, 31, 0.74) 0%,
+      rgba(5, 22, 31, 0.38) 54%,
+      rgba(5, 22, 31, 0) 80%
+    );
+  }
+
+  .video__motivos,
+  .video__poeira {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .video__poeira i {
+    position: absolute;
+    border-radius: 50%;
+    background: #d8fff0;
+    box-shadow:
+      0 0 8px 2px rgba(185, 240, 214, 0.85),
+      0 0 18px 6px rgba(95, 214, 232, 0.45);
+    opacity: 0.3;
+  }
+
+  .boia {
+    position: absolute;
+    display: block;
+  }
+
+  .boia--dir {
+    right: 0;
+    top: 29%;
+    width: clamp(120px, 13vw, 192px);
+  }
+
+  .boia--esq {
+    left: 4%;
+    bottom: 7%;
+    width: clamp(92px, 9.5vw, 142px);
+    opacity: 0.7;
+  }
+
+  .boia--alto {
+    left: 15%;
+    top: 7%;
+    width: clamp(74px, 7.5vw, 112px);
+    opacity: 0.5;
+  }
+
+  .video__palco {
+    position: relative;
+    z-index: 3;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  /* A moldura: painel escuro, fio fino aceso e os quatro cantos em esquadro */
+  .mira {
+    position: relative;
+    padding: clamp(16px, 1.9vw, 30px);
+    border-radius: 18px;
+    border: 1px solid rgba(123, 227, 168, 0.22);
+    background: linear-gradient(158deg, rgba(10, 38, 50, 0.82), rgba(5, 20, 28, 0.66));
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+    box-shadow:
+      0 48px 110px -42px rgba(0, 0, 0, 0.95),
+      0 0 90px -30px rgba(68, 178, 130, 0.38);
+  }
+
+  .mira__fio {
+    position: absolute;
+    inset: clamp(8px, 0.9vw, 14px);
+    border: 1.5px solid rgba(123, 227, 168, 0.5);
+    border-radius: 10px;
+    pointer-events: none;
+  }
+
+  .mira__canto {
+    position: absolute;
+    width: clamp(32px, 3.4vw, 56px);
+    height: clamp(32px, 3.4vw, 56px);
+    border: 4px solid #5be8a0;
+    pointer-events: none;
+    filter: drop-shadow(0 0 10px rgba(91, 232, 160, 0.6));
+  }
+
+  .mira__canto--no {
+    top: 3px;
+    left: 3px;
+    border-right: 0;
+    border-bottom: 0;
+    border-top-left-radius: 13px;
+  }
+
+  .mira__canto--ne {
+    top: 3px;
+    right: 3px;
+    border-left: 0;
+    border-bottom: 0;
+    border-top-right-radius: 13px;
+  }
+
+  .mira__canto--so {
+    bottom: 3px;
+    left: 3px;
+    border-right: 0;
+    border-top: 0;
+    border-bottom-left-radius: 13px;
+  }
+
+  .mira__canto--se {
+    bottom: 3px;
+    right: 3px;
+    border-left: 0;
+    border-top: 0;
+    border-bottom-right-radius: 13px;
+  }
+
+  .mira__tela {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #000000;
+  }
+
+  /* :global porque o iframe é criado em tempo de execução, ao clicar no play */
+  .mira__tela :global(img),
+  .mira__tela :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+  }
+
+  .mira__play {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5, 9, 15, 0.26);
+  }
+
+  .disco {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--ink);
+    box-shadow: 0 0 0 14px rgba(68, 178, 130, 0.28), 0 0 0 30px rgba(68, 178, 130, 0.12);
+    transition: transform 0.2s ease;
+  }
+
+  .disco svg {
+    width: 36px;
+    height: 36px;
+    margin-left: 4px;
+  }
+
+  .mira__play:hover .disco {
+    transform: scale(1.06);
+  }
+
+  /* Movimento: lento, de amplitude curta e sempre atrás do vídeo. */
+  @media (prefers-reduced-motion: no-preference) {
+    .video__faixas {
+      animation: deriva 34s ease-in-out infinite alternate;
+    }
+
+    .video__faixas--dir {
+      animation-duration: 40s;
+      animation-direction: alternate-reverse;
+    }
+
+    .video__poeira i {
+      animation: cintila 5.5s ease-in-out infinite;
+    }
+
+    .video__motivos :global(path[stroke-dasharray]) {
+      animation: corre 11s linear infinite;
+    }
+
+    .boia {
+      animation: boia 8s ease-in-out infinite;
+    }
+
+    .boia--esq {
+      animation-duration: 10.5s;
+      animation-delay: -3s;
+    }
+
+    .boia--alto {
+      animation-duration: 13s;
+      animation-delay: -6s;
+    }
+
+    .mira__fio {
+      animation: respira 7s ease-in-out infinite;
+    }
+  }
+
+  @keyframes deriva {
+    from {
+      transform: skewX(-15deg) translate3d(0, 0, 0);
+    }
+    to {
+      transform: skewX(-15deg) translate3d(-46px, 0, 0);
+    }
+  }
+
+  @keyframes cintila {
+    0%,
+    100% {
+      opacity: 0.18;
+      transform: scale(0.8);
+    }
+    50% {
+      opacity: 0.9;
+      transform: scale(1.15);
+    }
+  }
+
+  @keyframes corre {
+    to {
+      stroke-dashoffset: -140;
+    }
+  }
+
+  @keyframes boia {
+    0%,
+    100% {
+      transform: translateY(-6px);
+    }
+    50% {
+      transform: translateY(6px);
+    }
+  }
+
+  @keyframes respira {
+    0%,
+    100% {
+      box-shadow: 0 0 0 rgba(91, 232, 160, 0);
+    }
+    50% {
+      box-shadow: 0 0 22px -4px rgba(91, 232, 160, 0.45);
+    }
+  }
+
+  @media (max-width: 1040px) {
+    .video__motivos {
+      transform: scale(0.8);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .video {
+      padding: 64px var(--gutter) 76px;
+    }
+
+    .video__motivos {
+      transform: scale(0.56);
+      opacity: 0.8;
+    }
+
+    .mira {
+      border-radius: 13px;
+    }
+
+    .mira__canto {
+      border-width: 3px;
+    }
+
+    .disco {
+      width: 68px;
+      height: 68px;
+    }
+
+    .disco svg {
+      width: 26px;
+      height: 26px;
+    }
+  }
+</style>

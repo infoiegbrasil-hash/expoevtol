@@ -1,0 +1,203 @@
+---
+import Button from './Button.astro';
+import Circuit from './shapes/Circuit.astro';
+import { event, ctaLinks } from '../data/site.js';
+---
+
+<section class="cta">
+  <div class="cta__content">
+    <div class="cta__eyebrow">
+      <span class="cta__mark" aria-hidden="true"></span>
+      <span>FEIRA · EXPO EVTOL 2027</span>
+    </div>
+    <h2>Mobilidade Aérea Avançada decolando</h2>
+
+    <ul class="cta__chips">
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+          <path d="M3 10h18M8 3v4M16 3v4"></path>
+        </svg>
+        {event.dateLong}
+      </li>
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path>
+          <circle cx="12" cy="10" r="2.6"></circle>
+        </svg>
+        {event.venue}, {event.venueCity}
+      </li>
+    </ul>
+
+    <div class="cta__buttons">
+      <Button href="/feira/" variant="green">RESERVE SEU ESTANDE NA FEIRA</Button>
+      <Button href="/programacao/">INSCREVA-SE COM 50% DE DESCONTO</Button>
+    </div>
+
+    <ul class="cta__links">
+      {
+        ctaLinks.map((link) => (
+          <li>
+            <a href={link.href}>
+              {link.label}
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="cta__media">
+    <img src="/images/hero-evtol.jpg" alt="" loading="lazy" width="1220" height="980" />
+    <span class="cta__stripe cta__stripe--green" aria-hidden="true"></span>
+    <span class="cta__stripe cta__stripe--petrol" aria-hidden="true"></span>
+    <Circuit primary="#44B282" secondary="#B9F0D6" style="right: 0; bottom: 0; width: 320px; height: 183px; transform: scaleY(-1);" />
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    color: var(--white);
+    background:
+      radial-gradient(circle at 0% 100%, rgba(68, 178, 130, 0.55) 0%, rgba(68, 178, 130, 0.15) 24%, rgba(0, 0, 0, 0) 46%),
+      #000000;
+  }
+
+  .cta__content {
+    position: relative;
+    z-index: 1;
+    flex: 1.1 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 80px var(--gutter);
+  }
+
+  .cta__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.24em;
+    color: var(--mint);
+  }
+
+  .cta__mark {
+    width: 48px;
+    height: 10px;
+    background: var(--green);
+    transform: skewX(-35deg);
+  }
+
+  h2 {
+    font-size: clamp(32px, 3.6vw, 52px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .cta__chips,
+  .cta__buttons,
+  .cta__links {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .cta__chips {
+    gap: 12px;
+  }
+
+  .cta__chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .cta__chips svg {
+    width: 20px;
+    height: 20px;
+    color: var(--green);
+  }
+
+  .cta__buttons {
+    align-items: center;
+    gap: 16px;
+    padding-top: 8px;
+  }
+
+  .cta__links {
+    gap: 4px 28px;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .cta__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--mint);
+  }
+
+  .cta__links a:hover {
+    color: var(--white);
+  }
+
+  .cta__links svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .cta__media {
+    position: relative;
+    flex: 1 1 420px;
+    min-width: 0;
+    min-height: 420px;
+  }
+
+  .cta__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 80% center;
+    clip-path: polygon(20% 0, 100% 0, 100% 100%, 4% 100%);
+  }
+
+  .cta__stripe {
+    position: absolute;
+    inset: 0;
+  }
+
+  .cta__stripe--green {
+    background: var(--green);
+    clip-path: polygon(16% 0, 20% 0, 4% 100%, 0 100%);
+  }
+
+  .cta__stripe--petrol {
+    background: var(--petrol);
+    clip-path: polygon(12% 0, 14% 0, -2% 100%, -4% 100%);
+  }
+</style>

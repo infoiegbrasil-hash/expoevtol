@@ -1,0 +1,119 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Circuit from './shapes/Circuit.astro';
+import VertiportMark from './shapes/VertiportMark.astro';
+import { ecosystem } from '../data/ecosystem.js';
+---
+
+<section class="section eco">
+  <VertiportMark style="width: 300px; height: 300px; right: 40px; top: 0; opacity: 0.22;" />
+  <Circuit primary="#005F7E" secondary="#44B282" style="left: 0; bottom: 0; transform: rotate(180deg); opacity: 0.4;" />
+
+  <div class="container stack">
+    <SectionHeading eyebrow="8 FRENTES DA MOBILIDADE AÉREA AVANÇADA" title="Ecossistema" />
+
+    <ul class="eco__grid">
+      {
+        ecosystem.map((item, i) => (
+          <li class="eco__card">
+            <div class="eco__top">
+              <div class="eco__tile">
+                <svg aria-hidden="true" viewBox="0 0 48 48" set:html={item.icon} />
+              </div>
+              <span class="eco__number">{String(i + 1).padStart(2, '0')}</span>
+            </div>
+            <h3>{item.name}</h3>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .eco {
+    background: var(--white);
+  }
+
+  .eco__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  /* Conteúdo acima das formas decorativas da seção. */
+  .eco .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .eco__card {
+    position: relative;
+    overflow: hidden;
+    flex: 1 1 240px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: 0 10px 26px rgba(37, 52, 78, 0.1);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .eco__card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(37, 52, 78, 0.16);
+  }
+
+  /* Triângulo verde-claro no canto */
+  .eco__card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 84px;
+    height: 84px;
+    background: var(--mint-bg);
+    clip-path: polygon(40% 0, 100% 0, 100% 100%);
+  }
+
+  .eco__top {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .eco__tile {
+    width: 84px;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--petrol-light) 0%, var(--petrol) 45%, var(--navy) 100%);
+    box-shadow: 0 10px 20px rgba(0, 95, 126, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .eco__tile svg {
+    width: 52px;
+    height: 52px;
+  }
+
+  .eco__number {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+
+  h3 {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+</style>

@@ -1,0 +1,154 @@
+---
+// Card de notícia. layout: 'featured' (foto em cima, grande) | 'horizontal' (foto à esquerda).
+import Button from './Button.astro';
+import PhotoPlaceholder from './PhotoPlaceholder.astro';
+
+const { number, title, summary, href, layout = 'featured' } = Astro.props;
+const horizontal = layout === 'horizontal';
+---
+
+<article class:list={['card', `card--${layout}`]}>
+  <div class="card__photo">
+    <PhotoPlaceholder number={number} label={horizontal ? '[ FOTO ]' : undefined} side={horizontal ? 'right' : 'bottom'} />
+  </div>
+  <div class="card__body">
+    <h3>{title}</h3>
+    <p>{summary}</p>
+    <div class="card__action">
+      <Button href={href} size="sm">LER NOTÍCIA</Button>
+    </div>
+  </div>
+</article>
+
+<style>
+  .card {
+    flex: 1 1 480px;
+    min-width: 0;
+    display: flex;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 44px rgba(37, 52, 78, 0.18);
+  }
+
+  .card__photo {
+    display: flex;
+  }
+
+  .card__photo > :global(*) {
+    flex: 1;
+  }
+
+  .card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  h3 {
+    font-weight: 900;
+    line-height: 1.25;
+  }
+
+  p {
+    color: var(--text);
+  }
+
+  .card__action {
+    padding-top: 4px;
+  }
+
+  /* Foto em cima */
+  .card--featured {
+    flex-direction: column;
+  }
+
+  .card--featured .card__photo {
+    aspect-ratio: 16 / 9;
+  }
+
+  .card--featured .card__body {
+    flex-grow: 1;
+    padding: 28px;
+  }
+
+  .card--featured h3 {
+    font-size: 26px;
+  }
+
+  .card--featured p {
+    flex-grow: 1;
+    font-size: 17px;
+  }
+
+  /* Foto à esquerda */
+  .card--horizontal .card__photo {
+    flex: 0 0 38%;
+    min-width: 0;
+    min-height: 220px;
+  }
+
+  .card--horizontal .card__body {
+    flex: 1 1 0;
+    justify-content: center;
+    gap: 10px;
+    padding: 22px;
+  }
+
+  .card--horizontal h3 {
+    font-size: 20px;
+  }
+
+  .card--horizontal p {
+    font-size: 15px;
+  }
+
+  /* No celular as duas colunas apertam demais a foto e o texto: o card
+     horizontal passa a se empilhar igual ao da primeira linha. */
+  @media (max-width: 760px) {
+    .card--horizontal {
+      flex-direction: column;
+    }
+
+    .card--horizontal .card__photo {
+      flex: 0 0 auto;
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+    }
+
+    .card--horizontal .card__body {
+      flex: 1 1 auto;
+      justify-content: flex-start;
+      gap: 12px;
+      padding: 24px;
+    }
+
+    .card--horizontal h3 {
+      font-size: 22px;
+    }
+
+    .card--horizontal p {
+      font-size: 16px;
+    }
+
+    /* A barra de cor vem de PhotoPlaceholder, fora do escopo deste componente:
+       empilhada, ela deixa de ser lateral e vira rodapé da foto. */
+    .card--horizontal .card__photo :global(.photo::after) {
+      top: auto;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: auto;
+      height: 5px;
+      background: linear-gradient(90deg, var(--green) 0 38%, var(--petrol) 38% 100%);
+    }
+  }
+</style>

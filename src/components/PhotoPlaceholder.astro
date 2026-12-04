@@ -1,0 +1,76 @@
+---
+// Marcação de foto: troque por <img> quando a imagem existir.
+// number: selo numerado; label: texto da marcação; side: barra de cor embaixo ou à direita.
+const { number, label = '[ FOTO DA NOTÍCIA · 16:9 ]', side = 'bottom' } = Astro.props;
+const tag = String(number).padStart(2, '0');
+---
+
+<div class:list={['photo', `photo--${side}`]}>
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+    <circle cx="9" cy="10" r="1.8"></circle>
+    <path d="M3 17l5-4 4 3 3-2 6 4"></path>
+  </svg>
+  <span class="photo__label">{label}</span>
+  <span class="photo__tag">{tag}</span>
+</div>
+
+<style>
+  .photo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--navy);
+    text-align: center;
+    background-color: #d5e6ec;
+    background-image: repeating-linear-gradient(135deg, rgba(0, 95, 126, 0.1) 0 2px, transparent 2px 18px);
+  }
+
+  .photo svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .photo__label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+  }
+
+  .photo__tag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 8px 22px 8px 14px;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+  }
+
+  .photo::after {
+    content: '';
+    position: absolute;
+  }
+
+  .photo--bottom::after {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--green) 0 38%, var(--petrol) 38% 100%);
+  }
+
+  .photo--right::after {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 5px;
+    background: linear-gradient(180deg, var(--green) 0 38%, var(--petrol) 38% 100%);
+  }
+</style>

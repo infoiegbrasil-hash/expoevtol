@@ -1,0 +1,36 @@
+---
+// Faixa fixa de inscrição no topo da página.
+---
+
+<div class="topbar">
+  <a href="/programacao/">
+    INSCREVA-SE COM 50% DE DESCONTO
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M13 6l6 6-6 6"></path>
+    </svg>
+  </a>
+</div>
+
+<style>
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    padding: 4px 20px;
+    background: var(--green);
+  }
+
+  .topbar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-align: center;
+  }
+</style>

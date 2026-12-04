@@ -1,0 +1,32 @@
+---
+// Marcação de vertiporto: anéis + "V" no estilo do logo (decorativo).
+// showV: false desenha só os anéis.
+const { color = '#005F7E', showV = true, style = '' } = Astro.props;
+const ticks = Array.from({ length: 12 }, (_, i) => i * 30);
+---
+
+<svg class="shape" aria-hidden="true" viewBox="0 0 520 520" fill="none" stroke={color} stroke-linecap="round" stroke-linejoin="round" style={style}>
+  <circle cx="260" cy="260" r="246" stroke-width="2" stroke-dasharray="4 12"></circle>
+  <circle cx="260" cy="260" r="196" stroke-width="3"></circle>
+  <circle cx="260" cy="260" r="128" stroke-width="2"></circle>
+  {
+    showV && (
+      <g stroke="none">
+        <path d="M186 190h38l48 124-12 28z" fill="#44B282" />
+        <path d="M334 190h-38l-48 124 12 28z" fill={color} />
+        <path d="M304 178C344 150 404 138 476 144 424 152 376 166 338 190Z" fill={color} />
+      </g>
+    )
+  }
+  <g stroke-width="3">
+    {ticks.map((angle) => <path d="M260 14v26" transform={`rotate(${angle} 260 260)`} />)}
+  </g>
+</svg>
+
+<style>
+  .shape {
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+  }
+</style>

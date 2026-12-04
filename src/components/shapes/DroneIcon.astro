@@ -1,0 +1,41 @@
+---
+// eVTOL multirrotor visto em três quartos, em silhueta cheia (decorativo).
+// Versão pequena, para repetir pelo fundo como motivo — a silhueta cheia
+// se lê em tamanhos em que um desenho de linha viraria borrão.
+const { color = '#44B282', style = '' } = Astro.props;
+const hubs = [
+  { x: 44, y: 42 },
+  { x: 196, y: 42 },
+  { x: 44, y: 114 },
+  { x: 196, y: 114 },
+];
+---
+
+<svg class="shape" aria-hidden="true" viewBox="0 0 240 150" fill={color} style={style}>
+  <!-- Braços -->
+  <g stroke={color} stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M98 72L50 44M142 72l48-28M98 96l-48 16M142 96l48 16"></path>
+  </g>
+
+  <!-- Cápsula e envidraçado -->
+  <path d="M96 60h48c15 0 26 11 26 24s-11 24-26 24H96c-15 0-26-11-26-24s11-24 26-24z"></path>
+  <path d="M88 72h22v24H88c-7 0-12-5-12-12s5-12 12-12z" fill="rgba(5, 20, 28, 0.55)"></path>
+
+  <!-- Discos dos rotores -->
+  {hubs.map((h) => <ellipse cx={h.x} cy={h.y} rx="36" ry="6.5" opacity="0.85" />)}
+  {hubs.map((h) => <circle cx={h.x} cy={h.y} r="4" />)}
+
+  <!-- Patins -->
+  <g stroke={color} stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M96 106v18M146 106v18M70 126h50M128 126h46"></path>
+  </g>
+</svg>
+
+<style>
+  .shape {
+    position: absolute;
+    height: auto;
+    max-width: none;
+    pointer-events: none;
+  }
+</style>

@@ -1,0 +1,257 @@
+// Conteúdo da home em um só lugar. Edite aqui e os componentes atualizam.
+// Links marcados com '#' ainda não têm endereço definido.
+
+export const event = {
+  name: 'Expo eVTOL',
+  title: 'Mobilidade Aérea Avançada Decolando',
+  dateLong: '15 a 17 de junho de 2027',
+  dateDays: '15 a 17',
+  dateMonthYear: 'Junho de 2027',
+  city: 'São Paulo (SP) – Brasil',
+  venue: 'Expo Center Norte',
+  venueCity: 'São Paulo, Brasil',
+  youtubeId: 'v2CyG3IiF-8',
+};
+
+export const mainMenu = [
+  {
+    label: 'O Evento',
+    href: '/evento/',
+    items: [
+      { label: 'Propósito', href: '#' },
+      { label: 'Quem Somos', href: '#' },
+      { label: 'Edições Anteriores', href: '#' },
+      { label: 'Localização', href: '/localizacao/' },
+      { label: 'Hotéis e Passagens', href: '#' },
+      { label: 'Credenciamento de Imprensa', href: '#' },
+    ],
+  },
+  {
+    label: 'Feira',
+    href: '/feira/',
+    items: [
+      { label: 'Planta', href: '#' },
+      { label: 'Expositores', href: '#' },
+      { label: 'Compre seu ingresso', href: '#' },
+      { label: 'Quero ser Expositor', href: '/quero-ser-expositor/' },
+    ],
+  },
+  {
+    label: 'Programação',
+    href: '/programacao/',
+    items: [
+      { label: 'Air Mobility Summit Latam 2027', href: '#' },
+      { label: 'Curso: Imersão em Mobilidade Aérea Avançada', href: '#' },
+    ],
+  },
+  {
+    label: 'Eventos simultâneos',
+    href: '#',
+    items: [
+      { label: 'DroneShow Robotics', href: '#' },
+      { label: 'MundoGEO Connect', href: '#' },
+      { label: 'SpaceBR Show', href: '#' },
+    ],
+  },
+  {
+    label: 'Notícias',
+    href: '/noticias/',
+    items: [
+      { label: 'Aeronaves', href: '#' },
+      { label: 'Vertiportos', href: '#' },
+      { label: 'Espaço Aéreo', href: '#' },
+      { label: 'Expo eVTOL 2027', href: '#' },
+      { label: 'Regulamentação', href: '#' },
+    ],
+  },
+  {
+    label: 'Newsletter',
+    href: '/noticias/newsletter/',
+    items: [
+      { label: 'Assine nossa newsletter', href: 'https://mundogeo.com/newsletter/' },
+      { label: 'Entre em nossa lista do WhatsApp', href: 'https://mundogeo.com/whatsnews/' },
+    ],
+  },
+  {
+    label: 'Área do Cliente',
+    href: '#',
+    items: [],
+  },
+];
+
+export const topSocial = [
+  { label: 'Twitter', href: '#' },
+  { label: 'Facebook', href: '#' },
+];
+
+export const languages = [
+  { code: 'PT', href: '/', current: true },
+  { code: 'EN', href: '/en/' },
+  { code: 'ES', href: '/es/' },
+];
+
+export const concurrentEvents = ['DroneShow Robotics', 'MundoGEO Connect', 'SpaceBR Show'];
+
+export const news = [
+  {
+    title: 'Simpósio da ICAO aponta desafios para implantar os eVTOLs no mundo',
+    summary: 'Organização reconhece avanços, mas o caminho ainda é longo.',
+    href: '/noticias/',
+  },
+  {
+    title: 'Brasil será sede do Simpósio de AAM da ICAO em 2029',
+    summary: 'Escolha reconhece o papel do país no setor.',
+    href: '/noticias/',
+  },
+  {
+    title: 'ANAC assina carta de cooperação em AAM com Omã',
+    summary: 'Intenção de trocar experiências e desenvolver a Mobilidade Aérea Avançada.',
+    href: '/noticias/',
+  },
+  {
+    title: 'Setor aéreo assina declaração global para impulsionar a Mobilidade Aérea Avançada',
+    summary: 'Documento apresentado em Bangkok: regulamentação, sustentabilidade e integração.',
+    href: '/noticias/',
+  },
+  {
+    title: 'Live: Os gêmeos digitais no desenvolvimento de vertiportos',
+    summary: 'Transmissão gratuita em 8 de dezembro, às 16h, com o ITA.',
+    href: '/noticias/',
+  },
+  {
+    title: 'Skyports finaliza construção de vertiporto na Marina de Dubai',
+    summary: 'Certificado pela autoridade aeronáutica dos EAU; rota de eVTOLs da Joby até o aeroporto.',
+    href: '/noticias/',
+  },
+];
+
+// Logos em src/assets/images/apoio/. 'dark: true' marca os logos desenhados
+// em branco (ANAC, ABIMDE, MAPA), que só aparecem sobre fundo escuro.
+// 'sigla' é o rótulo curto que aparece na tela; 'name' é o nome por extenso,
+// que vai para o alt da imagem e para o título ao passar o mouse.
+// A atuação de cada um foi conferida nas fontes oficiais de cada órgão
+// (gov.br/aeb, gov.br/agricultura, decea.mil.br, abimde.org.br) em 04/12/2026.
+export const supporters = [
+  {
+    sigla: 'Ministério da Defesa',
+    name: 'Ministério da Defesa',
+    role: 'Política nacional de defesa',
+    file: 'min-defesa.png',
+  },
+  {
+    sigla: 'FAB',
+    name: 'FAB — Força Aérea Brasileira',
+    role: 'Defesa do espaço aéreo brasileiro',
+    file: 'fab.png',
+  },
+  {
+    sigla: 'DECEA',
+    name: 'DECEA — Departamento de Controle do Espaço Aéreo',
+    role: 'Gestor do controle do espaço aéreo',
+    file: 'dom-decea.png',
+  },
+  {
+    sigla: 'ANAC',
+    name: 'ANAC — Agência Nacional de Aviação Civil',
+    role: 'Certificação de aeronaves e operadores',
+    file: 'home-logo-anac.png',
+    dark: true,
+  },
+  {
+    sigla: 'AEB',
+    name: 'AEB — Agência Espacial Brasileira',
+    role: 'Programa espacial e licenças de lançamento',
+    file: 'aeb.png',
+  },
+  {
+    sigla: 'MAPA',
+    name: 'MAPA — Ministério da Agricultura e Pecuária',
+    role: 'Regula a aviação agrícola, de aviões a drones',
+    file: 'mapa.png',
+    dark: true,
+  },
+  {
+    sigla: 'AIAB',
+    name: 'AIAB — Associação das Indústrias Aeroespaciais do Brasil',
+    role: 'Representa a indústria aeroespacial',
+    file: 'alab.png',
+  },
+  {
+    sigla: 'ABIMDE',
+    name: 'ABIMDE — Associação Brasileira das Indústrias de Materiais de Defesa e Segurança',
+    role: 'Representa a indústria de defesa e segurança',
+    file: 'abimde.png',
+    dark: true,
+  },
+  {
+    sigla: 'ALADA',
+    name: 'ALADA — Associação Latino-Americana de Direito Aeronáutico e Espacial',
+    role: 'Direito aeronáutico e espacial na América Latina',
+    file: 'alada.png',
+  },
+  {
+    sigla: 'Visite São Paulo',
+    name: 'Visite São Paulo Convention Bureau',
+    role: 'Captação de eventos para a cidade',
+    file: 'visite-sp.png',
+  },
+];
+
+// Cada apoiador no setor a que pertence, pela natureza do órgão.
+// A última faixa atravessa a largura toda e fecha a carta.
+export const supportSectors = [
+  {
+    nome: 'Controle e defesa do espaço aéreo',
+    nota: 'A cadeia que vai do Ministério da Defesa ao controle de tráfego aéreo.',
+    siglas: ['Ministério da Defesa', 'FAB', 'DECEA'],
+  },
+  {
+    nome: 'Regulação federal',
+    nota: 'Os órgãos que autorizam quem voa e com o quê.',
+    siglas: ['ANAC', 'AEB', 'MAPA'],
+  },
+  {
+    nome: 'Entidades setoriais',
+    nota: 'As associações que representam a indústria e o direito do setor.',
+    siglas: ['AIAB', 'ABIMDE', 'ALADA'],
+  },
+  {
+    nome: 'Cidade-sede',
+    siglas: ['Visite São Paulo'],
+    faixa: true,
+  },
+];
+
+export const ctaLinks = [
+  { label: 'Planta da feira', href: '#' },
+  { label: 'Quero ser Expositor', href: '/quero-ser-expositor/' },
+  { label: 'Compre seu ingresso', href: '#' },
+];
+
+export const sitemap = [
+  { label: 'O Evento', href: '/evento/' },
+  { label: 'Feira', href: '/feira/' },
+  { label: 'Programação', href: '/programacao/' },
+  { label: 'Eventos simultâneos', href: '#' },
+  { label: 'Notícias', href: '/noticias/' },
+  { label: 'Newsletter', href: '/noticias/newsletter/' },
+  { label: 'Área do Cliente', href: '#' },
+  { label: 'Política de Privacidade', href: '#' },
+  { label: 'MundoGEO', href: 'https://mundogeo.com/', external: true },
+];
+
+export const social = [
+  { label: 'Facebook', icon: 'facebook-f', href: '#' },
+  { label: 'Twitter', icon: 'x-twitter', href: '#' },
+  { label: 'Instagram', icon: 'instagram', href: '#' },
+  { label: 'LinkedIn', icon: 'linkedin-in', href: '#' },
+  { label: 'YouTube', icon: 'youtube', href: '#' },
+  { label: 'Threads', icon: 'threads', href: '#' },
+  { label: 'TikTok', icon: 'tiktok', href: '#' },
+];
+
+export const contact = {
+  phone: { label: '+55 11 4063 8848', href: 'tel:+551140638848' },
+  whatsapp: { label: '+55 41 99919 1357', href: 'https://wa.me/5541999191357' },
+  email: { label: 'contato@mundogeo.com', href: 'mailto:contato@mundogeo.com' },
+};

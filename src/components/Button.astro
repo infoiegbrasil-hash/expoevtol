@@ -1,0 +1,77 @@
+---
+// Botão de canto cortado. variant: 'petrol' (fundos claros) | 'green' (fundos escuros).
+const { href, variant = 'petrol', size = 'lg', arrow = true } = Astro.props;
+---
+
+<a href={href} class:list={['btn', `btn--${variant}`, `btn--${size}`]}>
+  <slot />
+  {
+    arrow && (
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    )
+  }
+</a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    clip-path: var(--chamfer);
+    transition: filter 0.2s ease, transform 0.2s ease;
+  }
+
+  .btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+  }
+
+  .btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .btn--petrol,
+  .btn--petrol:hover {
+    background: var(--petrol);
+    color: var(--white);
+  }
+
+  .btn--green,
+  .btn--green:hover {
+    background: var(--green);
+    color: var(--ink);
+  }
+
+  .btn--lg {
+    min-height: 56px;
+    padding: 0 28px;
+    font-size: 14px;
+  }
+
+  .btn--md {
+    min-height: 50px;
+    padding: 0 24px;
+    font-size: 13px;
+    gap: 10px;
+  }
+
+  .btn--sm {
+    min-height: 46px;
+    padding: 0 20px;
+    font-size: 13px;
+    gap: 10px;
+  }
+
+  .btn--md svg,
+  .btn--sm svg {
+    width: 16px;
+    height: 16px;
+  }
+</style>

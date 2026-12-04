@@ -1,0 +1,38 @@
+---
+// Malha de pontos e arestas: a rede que liga as aeronaves (decorativo).
+const { color = '#5FD6E8', style = '' } = Astro.props;
+
+const nos = [
+  { x: 40, y: 118, r: 4 },
+  { x: 112, y: 48, r: 6 },
+  { x: 188, y: 96, r: 3.5 },
+  { x: 150, y: 172, r: 5 },
+  { x: 60, y: 208, r: 3.5 },
+  { x: 128, y: 264, r: 4 },
+  { x: 232, y: 212, r: 5.5 },
+  { x: 302, y: 140, r: 3.5 },
+  { x: 266, y: 46, r: 4 },
+  { x: 330, y: 252, r: 3 },
+];
+
+const arestas = [
+  [0, 1], [1, 2], [2, 3], [3, 0], [0, 4], [4, 3], [4, 5], [5, 3],
+  [5, 6], [6, 3], [6, 2], [2, 7], [7, 8], [8, 2], [6, 7], [6, 9], [9, 7],
+];
+---
+
+<svg class="shape" aria-hidden="true" viewBox="0 0 360 300" fill="none" style={style}>
+  <g stroke={color} stroke-width="1.2" opacity="0.55">
+    {arestas.map(([a, b]) => <path d={`M${nos[a].x} ${nos[a].y}L${nos[b].x} ${nos[b].y}`} />)}
+  </g>
+  {nos.map((n) => <circle cx={n.x} cy={n.y} r={n.r} fill={color} />)}
+</svg>
+
+<style>
+  .shape {
+    position: absolute;
+    height: auto;
+    max-width: none;
+    pointer-events: none;
+  }
+</style>

@@ -1,0 +1,88 @@
+---
+import Button from './Button.astro';
+import SectionHeading from './SectionHeading.astro';
+import NewsCard from './NewsCard.astro';
+import Circuit from './shapes/Circuit.astro';
+import Wing from './shapes/Wing.astro';
+import { news } from '../data/site.js';
+
+// As duas primeiras notícias ficam em destaque; as demais, em grade de duas colunas.
+const featured = news.slice(0, 2);
+const others = news.slice(2);
+---
+
+<section class="section section--mist news">
+  <span class="news__circuito" aria-hidden="true"><Circuit style="position: static; width: 100%;" /></span>
+  <span class="news__asa" aria-hidden="true"><Wing style="position: static; width: 100%;" /></span>
+
+  <div class="container stack">
+    <div class="news__head">
+      <SectionHeading eyebrow="ÚLTIMAS DO SETOR" title="Notícias em destaque" />
+      <Button href="/noticias/">MAIS NOTÍCIAS</Button>
+    </div>
+
+    <div class="news__grid">
+      {featured.map((item, i) => <NewsCard {...item} number={i + 1} layout="featured" />)}
+      {others.map((item, i) => <NewsCard {...item} number={i + 3} layout="horizontal" />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* As formas são enfeite: ficam atrás do conteúdo e encolhem no celular,
+     onde em tamanho cheio passariam por cima do título. */
+  .news__circuito,
+  .news__asa {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+  }
+
+  .news__circuito {
+    top: 0;
+    right: 0;
+    width: 420px;
+    opacity: 0.55;
+  }
+
+  .news__asa {
+    left: -60px;
+    bottom: 40px;
+    width: 520px;
+    opacity: 0.16;
+  }
+
+  .news .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .news__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
+  }
+
+  .news__grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  @media (max-width: 760px) {
+    .news__circuito {
+      width: 220px;
+      opacity: 0.3;
+    }
+
+    .news__asa {
+      left: -40px;
+      bottom: 16px;
+      width: 300px;
+      opacity: 0.12;
+    }
+  }
+</style>
