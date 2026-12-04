@@ -92,6 +92,29 @@ export const languages = [
 
 export const concurrentEvents = ['DroneShow Robotics', 'MundoGEO Connect', 'SpaceBR Show'];
 
+// Vídeos das edições anteriores, como estão em expoevtol.com/edicoes-anteriores/.
+// 'capa' é a miniatura do próprio vídeo, guardada em public/assets/images/edicoes/,
+// para o YouTube só entrar em cena quando a pessoa clicar no play.
+// 'report' só existe em 2026, que é a única edição com o relatório publicado.
+export const pastEditions = [
+  {
+    ano: '2026',
+    youtubeId: 'jIOdm9GNT1Q',
+    capa: '/assets/images/edicoes/2026.jpg',
+    report: 'https://mundogeoconnect.com/2026/arquivos/post-show-report.pdf',
+  },
+  {
+    ano: '2025',
+    youtubeId: 'tice5QwVGDc',
+    capa: '/assets/images/edicoes/2025.jpg',
+  },
+  {
+    ano: '2024',
+    youtubeId: 'u5Yy_qHiD8o',
+    capa: '/assets/images/edicoes/2024.jpg',
+  },
+];
+
 export const news = [
   {
     title: 'Simpósio da ICAO aponta desafios para implantar os eVTOLs no mundo',

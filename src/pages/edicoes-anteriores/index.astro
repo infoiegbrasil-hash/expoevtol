@@ -1,0 +1,202 @@
+---
+// Página "Edições Anteriores" (menu O Evento). Conteúdo de
+// expoevtol.com/edicoes-anteriores/: um vídeo por ano, aqui em grade.
+// A capa é servida do próprio site; o player do YouTube só é montado ao
+// clicar no play (ver src/scripts/main.js), então nada sai daqui antes disso.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopBar from '../../components/TopBar.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { pastEditions } from '../../data/site.js';
+---
+
+<BaseLayout
+  title="Edições Anteriores – Expo eVTOL"
+  description="Os vídeos das edições anteriores da Expo eVTOL, ano a ano."
+>
+  <TopBar />
+  <Header />
+
+  <main>
+    <section class="page">
+      <div class="container page__inner">
+        <h1 class="page__title">Edições Anteriores</h1>
+
+        <ul class="grade">
+          {
+            pastEditions.map((ed) => (
+              <li class="edicao">
+                <h2 class="edicao__ano">{ed.ano}</h2>
+
+                <div class="edicao__tela" data-video={ed.youtubeId}>
+                  <img
+                    src={ed.capa}
+                    alt={`Vídeo da Expo eVTOL ${ed.ano}`}
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <a
+                    class="edicao__play"
+                    href={`https://www.youtube.com/watch?v=${ed.youtubeId}`}
+                    aria-label={`Assistir ao vídeo da edição de ${ed.ano}`}
+                    data-video-play
+                  >
+                    <span class="disco" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+
+                {ed.report && (
+                  <p class="edicao__nota">
+                    Veja{' '}
+                    <a href={ed.report} target="_blank" rel="noopener">
+                      aqui em detalhes
+                    </a>{' '}
+                    como foi o evento de {ed.ano}
+                  </p>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .page {
+    padding: clamp(48px, 6vw, 88px) var(--gutter);
+  }
+
+  .page__inner {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 4vw, 52px);
+    max-width: var(--container-wide);
+  }
+
+  .page__title {
+    font-size: clamp(34px, 4.4vw, 54px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+
+  .page__title::after {
+    content: '';
+    display: block;
+    width: 88px;
+    height: 10px;
+    margin-top: 18px;
+    background: var(--green);
+    transform: skewX(-35deg);
+  }
+
+  /* Uma coluna por edição enquanto couber; abaixo disso, elas se empilham. */
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: clamp(28px, 3vw, 40px);
+  }
+
+  .edicao {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .edicao__ano {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: clamp(26px, 2.4vw, 34px);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: var(--navy);
+  }
+
+  .edicao__ano::before {
+    content: '';
+    width: 34px;
+    height: 9px;
+    background: var(--green);
+    transform: skewX(-35deg);
+  }
+
+  /* A tela guarda a proporção do vídeo: a capa sai e o iframe entra no lugar
+     sem a página saltar. */
+  .edicao__tela {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--navy);
+    clip-path: var(--chamfer);
+  }
+
+  .edicao__tela img,
+  .edicao__tela :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+  }
+
+  .edicao__play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(7, 31, 44, 0.28);
+    transition: background 0.2s ease;
+  }
+
+  .edicao__play:hover {
+    background: rgba(7, 31, 44, 0.12);
+  }
+
+  .disco {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(56px, 5vw, 72px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--ink);
+    box-shadow: 0 10px 28px rgba(7, 31, 44, 0.45);
+    transition: transform 0.2s ease;
+  }
+
+  .edicao__play:hover .disco {
+    transform: scale(1.08);
+  }
+
+  .disco svg {
+    width: 44%;
+    margin-left: 8%;
+  }
+
+  .edicao__nota {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .edicao__nota a {
+    color: var(--petrol);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

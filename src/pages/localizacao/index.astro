@@ -1,0 +1,382 @@
+---
+// Página "Localização" (menu O Evento). Conteúdo de expoevtol.com/localizacao/,
+// copiado como está: as frases abaixo são as mesmas do original, só separadas
+// em campos (intro, linhas de ônibus, observações) para a leitura ficar mais
+// fácil nos cartões. O mapa do Google só é baixado perto da tela (lazy).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopBar from '../../components/TopBar.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import TransportIcon from '../../components/shapes/TransportIcon.astro';
+
+const mapaEmbed =
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3658.6026389558433!2d-46.6116805!3d-23.510817900000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce58a2beb2898b%3A0x62a80cddbc2de30b!2sRua%20Jos%C3%A9%20Bernardo%20Pinto%2C%20333%20-%20Vila%20Guilherme%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2002055-000!5e0!3m2!1spt-BR!2sbr!4v1718822029220!5m2!1spt-BR!2sbr';
+const mapaAmpliado = 'https://goo.gl/maps/yGthQPBNkofZe3gg8';
+
+// As duas linhas de ônibus aparecem no cartão do ônibus e no do metrô.
+const linhasOnibus = ['2012-10 (Vila Medeiros – Metrô Tietê)', '2033-10, Shop. D (Vila Sabrina – Shopping D)'];
+
+const modos = [
+  {
+    mode: 'carro',
+    titulo: 'Para quem vem de carro ou de moto',
+    intro: 'Chegando de carro, você deve acessar o estacionamento em frente à entrada do Pavilhão Azul, na Rua José Bernardo Pinto, 300.',
+    notas: ['No Waze ou Maps, coloque “Expo Center Norte – Pavilhão Azul” como destino.'],
+  },
+  {
+    mode: 'onibus',
+    titulo: 'Para quem vem de ônibus',
+    intro: 'Duas linhas regulares de ônibus passam pela Rua José Bernardo Pinto, 333 com ponto em frente ao Expo Center Norte, saindo da estação de metrô Portuguesa-Tietê caminhe até o ponto na Av. Cruzeiro do Sul, 1701:',
+    linhas: linhasOnibus,
+    notas: [
+      'Você também pode usar seu aplicativo de mobilidade para descobrir o melhor trajeto, digitando “Expo Center Norte – Pavilhão Azul” como destino.',
+      'Em caso de dúvida, consulte o site da SPTrans ou ligue para o número 156 da Prefeitura.',
+    ],
+  },
+  {
+    mode: 'metro',
+    titulo: 'Para quem vem de metrô',
+    intro: 'A estação de metrô mais próxima é a Portuguesa-Tietê. Saindo da estação caminhe até ponto na Av. Cruzeiro do Sul, 1701 e aguarde pelas linhas regulares de ônibus, ambas levam até a rua José Bernardo Pinto, 333, com ponto em frente ao Expo Center Norte.',
+    linhas: linhasOnibus,
+    notas: ['Você também pode usar seu aplicativo de mobilidade para descobrir o melhor trajeto, digitando “Expo Center Norte” como destino.'],
+  },
+  {
+    mode: 'aviao',
+    titulo: 'Para quem vem de avião',
+    distancias: [
+      'Distância do aeroporto de Congonhas ao evento – em torno de 17 km – cerca de 40 minutos (trânsito fluindo)',
+      'Distância do aeroporto de Guarulhos ao evento – em torno de 20 km – cerca de 25 minutos (trânsito fluindo)',
+    ],
+  },
+];
+
+// Realce só põe negrito em pedaços que já estão no texto — nada é reescrito.
+const codigoDaLinha = (texto) => texto.replace(/^(\d{4}-\d{2}(?:, Shop\. D)?)/, '<b>$1</b>');
+const numeros = (texto) => texto.replace(/(\d+ km|\d+ minutos)/g, '<b>$1</b>');
+---
+
+<BaseLayout
+  title="Onde será o Expo eVTOL 2027? – Expo eVTOL"
+  description="O Expo eVTOL 2027 será realizado de 15 a 17 de junho no Expo Center Norte – Pavilhão Azul em São Paulo – SP – Brasil."
+>
+  <TopBar />
+  <Header />
+
+  <main>
+    <section class="page">
+      <div class="container page__inner">
+        <h1 class="page__title">Onde será o Expo eVTOL 2027?</h1>
+
+        <div class="prose">
+          <p class="prose__destaque">
+            <b>
+              O Expo eVTOL 2027 será realizado de 15 a 17 de junho no Expo Center Norte – Pavilhão
+              Azul em São Paulo – SP – Brasil
+            </b>
+          </p>
+
+          <p>
+            O Expo Center Norte é um centro de convenções localizado no distrito da Vila Guilherme,
+            na zona norte da cidade de São Paulo. Fica localizado próximo ao Terminal Rodoviário do
+            Tietê e aos shoppings Center Norte e Lar Center.
+          </p>
+
+          <p>
+            <strong>Endereço:</strong> Rua José Bernardo Pinto, 333 – Vila Guilherme, São Paulo – SP,
+            02055-000 – Brasil.
+          </p>
+        </div>
+
+        <figure class="mapa">
+          <iframe
+            src={mapaEmbed}
+            title="Mapa do Expo Center Norte – Rua José Bernardo Pinto, 333"
+            width="100%"
+            height="450"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+          <figcaption>
+            <a href={mapaAmpliado} target="_blank" rel="noopener">Exibir mapa ampliado</a>
+          </figcaption>
+        </figure>
+
+        <ul class="chegar">
+          {
+            modos.map((m) => (
+              <li class="modo">
+                <div class="modo__topo">
+                  <span class="modo__icone" aria-hidden="true">
+                    <TransportIcon mode={m.mode} />
+                  </span>
+                  <h2 class="modo__titulo">{m.titulo}</h2>
+                </div>
+
+                {m.intro && <p class="modo__intro">{m.intro}</p>}
+
+                {m.linhas && (
+                  <ul class="linhas">
+                    {m.linhas.map((linha) => (
+                      <li class="linha">
+                        <span class="linha__marca" aria-hidden="true" />
+                        <span set:html={codigoDaLinha(linha)} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {m.distancias && (
+                  <ul class="distancias">
+                    {m.distancias.map((d) => (
+                      <li class="distancia" set:html={numeros(d)} />
+                    ))}
+                  </ul>
+                )}
+
+                {m.notas && (
+                  <ul class="notas">
+                    {m.notas.map((nota) => (
+                      <li class="nota">{nota}</li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .page {
+    padding: clamp(48px, 6vw, 88px) var(--gutter);
+  }
+
+  .page__inner {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(28px, 3.5vw, 44px);
+    max-width: var(--container);
+  }
+
+  .page__title {
+    font-size: clamp(30px, 4vw, 50px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+
+  .page__title::after {
+    content: '';
+    display: block;
+    width: 88px;
+    height: 10px;
+    margin-top: 18px;
+    background: var(--green);
+    transform: skewX(-35deg);
+  }
+
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-size: clamp(16px, 1.15vw, 18px);
+    line-height: 1.75;
+    color: var(--text);
+  }
+
+  .prose__destaque {
+    font-size: clamp(18px, 1.5vw, 22px);
+    line-height: 1.5;
+    color: var(--navy);
+  }
+
+  .prose strong {
+    color: var(--navy);
+  }
+
+  /* Mapa */
+  .mapa {
+    margin: 0;
+  }
+
+  .mapa iframe {
+    display: block;
+    width: 100%;
+    height: 450px;
+    border: 0;
+    clip-path: var(--chamfer);
+  }
+
+  .mapa figcaption {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .mapa a {
+    color: var(--petrol);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Como chegar: um cartão por modo. Dois por linha, para os quatro fecharem
+     um quadrado em vez de sobrar um sozinho na segunda fileira. */
+  .chegar {
+    display: grid;
+    /* o min() evita que os 420px estourem a largura em telas estreitas */
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    /* 1fr em todas as fileiras: os quatro cartões ficam da mesma altura,
+       a do cartão mais cheio, e não só os da mesma linha. */
+    grid-auto-rows: 1fr;
+    gap: clamp(20px, 2.2vw, 28px);
+  }
+
+  .modo {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: clamp(22px, 2.4vw, 30px);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--green);
+    clip-path: var(--chamfer);
+  }
+
+  .modo__topo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .modo__icone {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 10px;
+    background: var(--mint-bg);
+    color: var(--petrol);
+    clip-path: var(--chamfer);
+  }
+
+  .modo__titulo {
+    font-size: clamp(17px, 1.3vw, 19px);
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    color: var(--navy);
+  }
+
+  .modo__intro {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+
+  /* Linhas de ônibus: cada uma numa faixa, com o número em destaque. */
+  .linhas {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .linha {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--mist);
+    border-left: 3px solid var(--petrol);
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  .linha :global(b) {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+  }
+
+  .linha__marca {
+    flex: none;
+    align-self: center;
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    transform: skewX(-35deg);
+  }
+
+  /* Distâncias dos aeroportos: km e tempo saltam à vista. */
+  .distancias {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .distancia {
+    padding: 12px 14px;
+    background: var(--mist);
+    border-left: 3px solid var(--petrol);
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .distancia :global(b) {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  /* Observações: o que é recado, não trajeto. */
+  .notas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nota {
+    position: relative;
+    padding-left: 22px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .nota::before {
+    content: '';
+    position: absolute;
+    top: 0.55em;
+    left: 0;
+    width: 11px;
+    height: 2px;
+    background: var(--green);
+  }
+
+  /* Abaixo de ~956px a grade vira uma coluna só. Aí igualar as alturas não
+     alinha nada com nada, só abriria um vão embaixo dos cartões curtos. */
+  @media (max-width: 956px) {
+    .chegar {
+      grid-auto-rows: auto;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .mapa iframe {
+      height: 340px;
+    }
+  }
+</style>

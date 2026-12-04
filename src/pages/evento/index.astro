@@ -1,0 +1,145 @@
+---
+// Página "Propósito" (menu O Evento). Conteúdo copiado de expoevtol.com/evento/.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopBar from '../../components/TopBar.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Propósito – Expo eVTOL"
+  description="O propósito desta 5ª edição da Expo eVTOL é reunir de forma presencial, de 15 a 17 de junho de 2027 no Expo Center Norte – Pavilhão Azul, em São Paulo (SP), os atores do setor de eVTOLs."
+>
+  <TopBar />
+  <Header />
+
+  <main>
+    <section class="page">
+      <div class="container page__inner">
+        <h1 class="page__title">Propósito</h1>
+
+        <div class="prose">
+          <p>
+            O propósito desta 5ª edição da Expo eVTOL é reunir de forma presencial, de 15 a 17 de
+            junho de 2027 no Expo Center Norte – Pavilhão Azul, em São Paulo (SP), os atores do setor
+            de eVTOLs para reforçar o potencial de novos negócios provocados pela revolução da
+            Mobilidade Aérea Avançada (AAM, na sigla em inglês).
+          </p>
+
+          <p>
+            Hoje, diversos fabricantes no mundo estão em estágio avançado de desenvolvimento de
+            eVTOLs, os veículos elétricos de decolagem e pouso na vertical, e similares. Alguns estão
+            muito próximos de obter a certificação das autoridades aeronáuticas para iniciar a
+            operação comercial.
+          </p>
+
+          <p>
+            Trata-se, portanto, de uma tecnologia disruptiva que vai mudar a mobilidade das cidades e
+            mesmo de regiões rurais e turísticas, seja com o transporte de passageiros ou de cargas, e
+            mesmo para aplicações mais específicas, como emergências médicas, segurança, entre outras.
+          </p>
+
+          <p>
+            Esse cenário pré-operacional, inclusive no Brasil, cria uma demanda por debates
+            aprofundados e conexões entre empresas e poder público para gerar um ecossistema de
+            mobilidade aérea escalável, acessível, sustentável e seguro. Os temas do Fórum
+            Internacional que acontece em paralelo à feira serão: mercado, regulamentação, controle do
+            espaço aéreo, operação, vertiportos, energia, recursos humanos e manutenção das aeronaves.
+          </p>
+
+          <p>
+            Para isso, o evento vai conectar fabricantes, desenvolvedores de tecnologia, provedores de
+            infraestrutura, governo, universidades, institutos de pesquisa, startups, investidores e
+            operadores interessados neste mercado.
+          </p>
+
+          <p>
+            Estão confirmadas também, no evento como apoiadoras e expositoras, instituições
+            reguladoras com a AEB (Agência Espacial Brasileira), ANAC (Agência Nacional de Aviação
+            Civil), ANATEL ( Agência Nacional de Telecomunicações), DECEA (Departamento de Controle do
+            Espaço Aéreo), FAB (Força Aérea Brasileira), MD (Ministério da Defesa), MAPA (Ministério
+            da Agricultura e Pecuária), Marinha do Brasil e AIAB (Associação da Indústria Aeroespacial
+            Brasileira).
+          </p>
+
+          <p>
+            De forma simultânea ao Expo eVTOL acontecem no mesmo local outros três eventos: o MundoGEO
+            Connect, sobre geotecnologias e geointeligência; o SpaceBR Show, sobre a cadeia produtiva
+            do setor e os e os diversos serviços via satélite; e a DroneShow, sobre drones e
+            tecnologias afins.
+          </p>
+
+          <p class="prose__figure">
+            <img
+              src="/assets/images/expoevtol-2025-eve.jpg"
+              alt=""
+              width="1024"
+              height="715"
+              loading="lazy"
+              decoding="async"
+            />
+          </p>
+
+          <p class="prose__figure">
+            <img
+              src="/assets/images/auditorio-2026.jpg"
+              alt=""
+              width="1120"
+              height="640"
+              loading="lazy"
+              decoding="async"
+            />
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .page {
+    padding: clamp(48px, 6vw, 88px) var(--gutter);
+  }
+
+  .page__inner {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(28px, 3.5vw, 44px);
+    max-width: 900px;
+  }
+
+  .page__title {
+    font-size: clamp(34px, 4.4vw, 54px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+
+  .page__title::after {
+    content: '';
+    display: block;
+    width: 88px;
+    height: 10px;
+    margin-top: 18px;
+    background: var(--green);
+    transform: skewX(-35deg);
+  }
+
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    font-size: clamp(16px, 1.15vw, 18px);
+    line-height: 1.75;
+    color: var(--text);
+  }
+
+  .prose__figure img {
+    width: 100%;
+    clip-path: var(--chamfer);
+  }
+</style>
