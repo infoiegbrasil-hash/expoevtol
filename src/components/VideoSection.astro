@@ -3,7 +3,6 @@
 // motivos do setor. O iframe do YouTube é carregado ao clicar no play
 // (ver src/scripts/main.js); sem JS, o botão abre o vídeo no YouTube.
 // A capa é servida daqui: nada sai do site antes do clique.
-import { Image } from 'astro:assets';
 import Circuit from './shapes/Circuit.astro';
 import FlightRoute from './shapes/FlightRoute.astro';
 import Radar from './shapes/Radar.astro';
@@ -11,7 +10,6 @@ import DroneIcon from './shapes/DroneIcon.astro';
 import Constellation from './shapes/Constellation.astro';
 import Telemetry from './shapes/Telemetry.astro';
 import { event } from '../data/site.js';
-import capa from '../assets/images/video/capa-video.jpg';
 
 const watchUrl = `https://www.youtube.com/watch?v=${event.youtubeId}`;
 
@@ -116,7 +114,14 @@ const poeira = [
     <div class="mira">
       <span class="mira__fio" aria-hidden="true"></span>
       <div class="mira__tela" data-video={event.youtubeId}>
-        <Image src={capa} alt="" loading="lazy" widths={[640, 960, 1280]} />
+        <img
+          src="/assets/images/video/capa-video.jpg"
+          alt=""
+          width="1280"
+          height="720"
+          loading="lazy"
+          decoding="async"
+        />
         <a class="mira__play" href={watchUrl} aria-label="Assistir ao vídeo" data-video-play>
           <span class="disco" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>

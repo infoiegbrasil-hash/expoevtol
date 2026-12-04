@@ -12,7 +12,7 @@ import { event, sitemap, social, contact } from '../data/site.js';
     <div class="footer__cols">
       <!-- Marca, frase e redes sociais -->
       <div class="footer__brand">
-        <img src="/images/logo-expo-evtol-branco.png" alt="expo eVTOL" width="243" height="91" />
+        <img src="/assets/images/logo-expo-evtol-branco.png" alt="expo eVTOL" width="243" height="91" />
         <p>
           Mobilidade Aérea Avançada<br />
           {event.dateLong} · São Paulo (SP)
@@ -22,7 +22,7 @@ import { event, sitemap, social, contact } from '../data/site.js';
             social.map((item) => (
               <li>
                 <a href={item.href} aria-label={item.label}>
-                  <img src={`/images/social/${item.icon}.svg`} alt="" width="20" height="20" />
+                  <img src={`/assets/images/social/${item.icon}.svg`} alt="" width="20" height="20" />
                 </a>
               </li>
             ))
@@ -93,8 +93,8 @@ import { event, sitemap, social, contact } from '../data/site.js';
         </span>
       </div>
       <div class="footer__partners">
-        <img src="/images/logo-mundogeo-connect.png" alt="MundoGEO Connect" width="294" height="79" class="footer__mundogeo" />
-        <img src="/images/logo-ieg-brasil.webp" alt="IEG Brasil" width="262" height="170" class="footer__ieg" />
+        <img src="/assets/images/logo-mundogeo-connect.png" alt="MundoGEO Connect" width="294" height="79" class="footer__mundogeo" />
+        <img src="/assets/images/logo-ieg-brasil.webp" alt="IEG Brasil" width="262" height="170" class="footer__ieg" />
       </div>
       <a class="footer__top" href="#topo">
         Voltar ao topo

@@ -1,15 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import SectionHeading from './SectionHeading.astro';
 import { supporters, supportSectors } from '../data/site.js';
 
-// Todos os logos de apoio de uma vez, pelo nome do arquivo em site.js.
-const logos = import.meta.glob('../assets/images/apoio/*.png', { eager: true, import: 'default' });
-const logoDe = (file) => {
-  const logo = logos[`../assets/images/apoio/${file}`];
-  if (!logo) throw new Error(`Logo de apoio não encontrado: src/assets/images/apoio/${file}`);
-  return logo;
-};
+// Os logos são servidos de public/assets/images/apoio/, pelo nome do arquivo
+// em site.js; 'w' e 'h' lá são o tamanho original, para reservar o espaço.
 
 const porSigla = Object.fromEntries(supporters.map((s) => [s.sigla, s]));
 const setores = supportSectors.map((setor) => ({
@@ -67,7 +61,14 @@ const rumos = [0, 90, 180, 270].map((g) => {
                 <li class="plot">
                   <span class="plot__cruz" aria-hidden="true" />
                   <span class:list={['chapa', item.dark && 'chapa--escura']}>
-                    <Image src={logoDe(item.file)} alt={item.name} loading="lazy" densities={[1, 2]} />
+                    <img
+                      src={`/assets/images/apoio/${item.file}`}
+                      alt={item.name}
+                      width={item.w}
+                      height={item.h}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </span>
                   <span class="plot__texto">
                     <strong title={item.name}>{item.sigla}</strong>

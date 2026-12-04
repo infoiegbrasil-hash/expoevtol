@@ -125,8 +125,9 @@ export const news = [
   },
 ];
 
-// Logos em src/assets/images/apoio/. 'dark: true' marca os logos desenhados
+// Logos em public/assets/images/apoio/. 'dark: true' marca os logos desenhados
 // em branco (ANAC, ABIMDE, MAPA), que só aparecem sobre fundo escuro.
+// 'w'/'h' são o tamanho original do arquivo, para reservar o espaço na página.
 // 'sigla' é o rótulo curto que aparece na tela; 'name' é o nome por extenso,
 // que vai para o alt da imagem e para o título ao passar o mouse.
 // A atuação de cada um foi conferida nas fontes oficiais de cada órgão
@@ -137,24 +138,32 @@ export const supporters = [
     name: 'Ministério da Defesa',
     role: 'Política nacional de defesa',
     file: 'min-defesa.png',
+    w: 120,
+    h: 131,
   },
   {
     sigla: 'FAB',
     name: 'FAB — Força Aérea Brasileira',
     role: 'Defesa do espaço aéreo brasileiro',
     file: 'fab.png',
+    w: 111,
+    h: 78,
   },
   {
     sigla: 'DECEA',
     name: 'DECEA — Departamento de Controle do Espaço Aéreo',
     role: 'Gestor do controle do espaço aéreo',
     file: 'dom-decea.png',
+    w: 185,
+    h: 222,
   },
   {
     sigla: 'ANAC',
     name: 'ANAC — Agência Nacional de Aviação Civil',
     role: 'Certificação de aeronaves e operadores',
     file: 'home-logo-anac.png',
+    w: 352,
+    h: 73,
     dark: true,
   },
   {
@@ -162,12 +171,16 @@ export const supporters = [
     name: 'AEB — Agência Espacial Brasileira',
     role: 'Programa espacial e licenças de lançamento',
     file: 'aeb.png',
+    w: 468,
+    h: 273,
   },
   {
     sigla: 'MAPA',
     name: 'MAPA — Ministério da Agricultura e Pecuária',
     role: 'Regula a aviação agrícola, de aviões a drones',
     file: 'mapa.png',
+    w: 250,
+    h: 145,
     dark: true,
   },
   {
@@ -175,12 +188,16 @@ export const supporters = [
     name: 'AIAB — Associação das Indústrias Aeroespaciais do Brasil',
     role: 'Representa a indústria aeroespacial',
     file: 'alab.png',
+    w: 204,
+    h: 65,
   },
   {
     sigla: 'ABIMDE',
     name: 'ABIMDE — Associação Brasileira das Indústrias de Materiais de Defesa e Segurança',
     role: 'Representa a indústria de defesa e segurança',
     file: 'abimde.png',
+    w: 295,
+    h: 92,
     dark: true,
   },
   {
@@ -188,12 +205,16 @@ export const supporters = [
     name: 'ALADA — Associação Latino-Americana de Direito Aeronáutico e Espacial',
     role: 'Direito aeronáutico e espacial na América Latina',
     file: 'alada.png',
+    w: 174,
+    h: 287,
   },
   {
     sigla: 'Visite São Paulo',
     name: 'Visite São Paulo Convention Bureau',
     role: 'Captação de eventos para a cidade',
     file: 'visite-sp.png',
+    w: 200,
+    h: 107,
   },
 ];
 
