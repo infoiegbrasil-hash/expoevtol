@@ -1,0 +1,200 @@
+---
+// Página "Quem Somos" (menu O Evento).
+// Texto copiado literalmente de expoevtol.com/quem-somos/ — não reescrever.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopBar from '../../components/TopBar.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+// Cada linha do time é "Nome | Cargo – email", como na origem.
+const time = [
+  { nome: 'Emerson Zanon Granemann', cargo: 'Fundador e CEO', email: 'emerson@mundogeo.com' },
+  {
+    nome: 'Eduardo Freitas',
+    cargo: 'Conteúdos (geotecnologias, drones e espaço)',
+    email: 'eduardo@mundogeo.com',
+  },
+  { nome: 'Gustavo Ribeiro', cargo: 'Conteúdos (eVTOL)', email: 'gustavo@mundogeo.com' },
+  { nome: 'Jarbas Raichert Neto', cargo: 'Comercial', email: 'jarbas@mundogeo.com' },
+  { nome: 'Eloísa Stoffel Rosa', cargo: 'Administração e Finanças', email: 'eloisa@mundogeo.com' },
+  { nome: 'Guilherme Vinícius Vieira', cargo: 'TI', email: 'guilherme@mundogeo.com' },
+];
+---
+
+<BaseLayout
+  title="Quem Somos – Expo eVTOL"
+  description="A MundoGEO, fundada em 1998, tem o propósito de promover conexões, inovações e gerar negócios nos setores de drones, eVTOLs, robótica móvel autônoma, espacial e geotecnologias. Para isso, geramos conteúdo através do Portal www.mundogeo.com e organizamos eventos online e as feiras presenciais MundoGEO Connect, DroneShow, SpaceBR Show e Expo eVTOL."
+>
+  <TopBar />
+  <Header />
+
+  <main>
+    <section class="page">
+      <div class="container page__inner">
+        <h1 class="page__title">Quem Somos</h1>
+
+        <div class="prose">
+          <p>
+            A MundoGEO, fundada em 1998, tem o propósito de promover conexões, inovações e gerar
+            negócios nos setores de drones, geointeligência, espaço, eVTOLs (mobilidade aérea
+            avançada) e robótica móvel. Para isso, geramos conteúdo diário através <strong
+              >Plataforma MundoGEO 365</strong
+            > <a href="https://mundogeo.com" target="_blank" rel="noopener noreferrer"
+              >www.mundogeo.com</a
+            >, organizamos eventos online semanais e as feiras presenciais anuais MundoGEO Connect,
+            DroneShow, SpaceBR Show e Expo eVTOL.
+          </p>
+
+          <p>
+            Em julho de 2023 a MundoGEO foi adquirida pela Italian Exhibition Group (IEG). Listada
+            na Bolsa de Milão, a IEG é uma das principais empresas organizadoras de feiras e
+            congressos na Europa. Nos últimos anos, começou a expandir as operações para o Brasil,
+            China, Estados Unidos, Emirados Árabes e México. Mais informações da IEG no Brasil: <a
+              href="https://iegbrasil.com.br"
+              target="_blank"
+              rel="noopener">www.iegbrasil.com.br</a
+            >.
+          </p>
+
+          <div class="bloco">
+            <p class="bloco__titulo"><strong>Time da MundoGEO:</strong></p>
+            <ul class="time">
+              {
+                time.map((p) => (
+                  <li class="time__item">
+                    <strong class="time__nome">{p.nome}</strong>
+                    <span class="time__cargo">{p.cargo}</span>
+                    <a class="time__email" href={`mailto:${p.email}`}>
+                      {p.email}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="bloco">
+            <p class="bloco__titulo"><strong>Fale conosco:</strong></p>
+            <ul class="linhas">
+              <li>Fone: +55 (11) 4063-8848</li>
+              <li>
+                WhatsApp: <a
+                  href="https://wa.me/5541999191357"
+                  target="_blank"
+                  rel="noopener noreferrer">+55 (41) 99919-1357</a
+                >
+              </li>
+              <li>Email: <a href="mailto:contato@mundogeo.com">contato@mundogeo.com</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .page {
+    padding: clamp(48px, 6vw, 88px) var(--gutter);
+  }
+
+  .page__inner {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(28px, 3.5vw, 44px);
+    max-width: 900px;
+  }
+
+  .page__title {
+    font-size: clamp(34px, 4.4vw, 54px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+
+  .page__title::after {
+    content: '';
+    display: block;
+    width: 88px;
+    height: 10px;
+    margin-top: 18px;
+    background: var(--green);
+    transform: skewX(-35deg);
+  }
+
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    font-size: clamp(16px, 1.15vw, 18px);
+    line-height: 1.75;
+    color: var(--text);
+  }
+
+  .prose a {
+    color: var(--petrol);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose strong {
+    color: var(--navy);
+  }
+
+  .bloco {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* Na origem os rótulos são linhas em negrito dentro do parágrafo, não títulos. */
+  .bloco__titulo {
+    font-size: clamp(17px, 1.3vw, 19px);
+  }
+
+  .linhas {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  /* O time em cartões: as palavras são as da origem, só os separadores
+     "|" e "–" viram estrutura. Empilha sozinho no celular. */
+  .time {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(258px, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .time__item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 20px;
+    line-height: 1.5;
+    background: var(--mist);
+    border-left: 4px solid var(--green);
+    border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  }
+
+  .time__nome {
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--navy);
+  }
+
+  .time__cargo {
+    font-size: 15px;
+  }
+
+  .time__email {
+    margin-top: 4px;
+    font-size: 15px;
+    word-break: break-word;
+  }
+</style>
