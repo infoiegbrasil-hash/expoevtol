@@ -1,0 +1,403 @@
+---
+// Página "Planta" (menu Feira).
+// Texto copiado literalmente de expoevtol.com/feira/ — não reescrever.
+// Os dois botões da origem ("QUERO SER EXPOSITOR" e "QUERO VISITAR A FEIRA")
+// não entram aqui: eles vivem no cabeçalho do site.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopBar from '../../components/TopBar.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Evtol from '../../components/shapes/Evtol.astro';
+import FlightRoute from '../../components/shapes/FlightRoute.astro';
+import DroneIcon from '../../components/shapes/DroneIcon.astro';
+import Constellation from '../../components/shapes/Constellation.astro';
+import VertiportMark from '../../components/shapes/VertiportMark.astro';
+import { perfilExpositores, expositoresEvtol, expositoresOutros } from '../../data/feira.js';
+
+const plantaAmpliada = 'https://expoevtol.com/arquivos/plantas/';
+
+// Os dois grupos da origem. A ordem dos expositores é a da origem — inclusive
+// onde ela foge do número do estande (315 vem antes de 314).
+const grupos = [
+  { chave: 'evtol', titulo: 'Expo eVTOL', itens: expositoresEvtol },
+  {
+    chave: 'outras',
+    titulo: 'DroneShow, MundoGEO Connect e SpaceBR Show',
+    itens: expositoresOutros,
+  },
+];
+---
+
+<BaseLayout
+  title="Planta da Feira e Expositores – Expo eVTOL"
+  description="Conheça os expositores da feira de produtos e serviços do Expo eVTOL"
+>
+  <TopBar />
+  <Header />
+
+  <main>
+    <section class="page">
+      <div class="container page__inner">
+        <h1 class="page__title">Planta da Feira e Expositores</h1>
+
+        <h2 class="chamada">
+          Expositores dos eventos Expo eVTOL, DroneShow, MundoGEO Connect e SpaceBR Show, que
+          acontecem simultaneamente
+        </h2>
+
+        <div class="prose">
+          <p><strong>Data:</strong> 15 a 17 de junho de 2027</p>
+          <p><strong>Horário de visitação:</strong> 9h às 19h</p>
+          <p>
+            <strong>Localização:</strong>{' '}
+            <a href="/localizacao/"
+              >Expo Center Norte – Pavilhão Azul | Rua José Bernardo Pinto, 333 – Vila Guilherme,
+              São Paulo – SP – Brasil</a
+            >
+          </p>
+
+          <div class="bloco">
+            <p class="bloco__titulo"><strong>Perfil dos expositores:</strong></p>
+            <ul class="marcadores">
+              {perfilExpositores.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+
+        <figure class="planta">
+          <a href={plantaAmpliada} target="_blank" rel="noopener" title="Ampliar a planta">
+            <img
+              src="/assets/images/planta-feira-2027.png"
+              alt="Planta feira Expo eVTOL"
+              width="2352"
+              height="2021"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+        </figure>
+
+        {
+          grupos.map((g) => (
+            <div class:list={['grupo', `grupo--${g.chave}`]}>
+              <header class="faixa">
+                <span class="faixa__fundo" aria-hidden="true">
+                  {g.chave === 'evtol' ? (
+                    <>
+                      <Evtol
+                        color="#B9F0D6"
+                        glass="#FFFFFF"
+                        style="width: 420px; right: 16px; bottom: -34px; transform: scaleX(-1) rotate(6deg); opacity: 0.5;"
+                      />
+                      <FlightRoute
+                        line="#7FD9FF"
+                        craft="transparent"
+                        style="width: 420px; height: 122px; right: 390px; top: -10px; opacity: 0.45;"
+                      />
+                    </>
+                  ) : (
+                    <>
+                      <DroneIcon
+                        color="#B9F0D6"
+                        style="width: 230px; right: 36px; bottom: -22px; opacity: 0.42;"
+                      />
+                      <Constellation
+                        color="#7FD9FF"
+                        style="width: 250px; right: 250px; top: -36px; opacity: 0.4;"
+                      />
+                      <VertiportMark
+                        color="#7FD9FF"
+                        showV={false}
+                        style="width: 230px; height: 230px; right: 470px; top: -56px; opacity: 0.3;"
+                      />
+                    </>
+                  )}
+                </span>
+                <h3 class="faixa__texto">
+                  <span class="faixa__olho">EXPOSITORES</span>
+                  <span class="faixa__titulo">{g.titulo}</span>
+                </h3>
+              </header>
+
+              <ul class="indice">
+                {g.itens.map((e) => (
+                  <li class="verbete">
+                    <span class="verbete__linha">
+                      <span class="verbete__nome">{e.nome}</span>{' '}
+                      {e.site && (
+                        <a
+                          class="verbete__site"
+                          href={e.site}
+                          target="_blank"
+                          rel="noopener"
+                          aria-label={'Abrir o site de ' + e.nome + ' em outra aba'}
+                        >
+                          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M18 13.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5.5" />
+                            <path d="M14.5 4H20v5.5" />
+                            <path d="M20 4l-9 9" />
+                          </svg>
+                        </a>
+                      )}
+                      <span class="verbete__guia" aria-hidden="true" />
+                      <span class="verbete__estande">{e.estande}</span>
+                    </span>
+                    {e.marcas && <span class="verbete__marcas">{e.marcas}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .page {
+    padding: clamp(48px, 6vw, 88px) var(--gutter);
+  }
+
+  .page__inner {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(28px, 3.5vw, 44px);
+    max-width: 1000px;
+  }
+
+  .page__title {
+    font-size: clamp(30px, 4vw, 50px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+
+  .page__title::after {
+    content: '';
+    display: block;
+    width: 88px;
+    height: 10px;
+    margin-top: 18px;
+    background: var(--green);
+    transform: skewX(-35deg);
+  }
+
+  .chamada {
+    max-width: 46ch;
+    font-size: clamp(19px, 1.8vw, 24px);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--navy);
+  }
+
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: clamp(16px, 1.15vw, 18px);
+    line-height: 1.75;
+    color: var(--text);
+  }
+
+  .prose strong {
+    color: var(--navy);
+  }
+
+  .prose a {
+    color: var(--petrol);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .bloco {
+    margin-top: 8px;
+  }
+
+  .bloco__titulo {
+    margin-bottom: 6px;
+  }
+
+  .marcadores {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .marcadores li::before {
+    content: '• ';
+    color: var(--green);
+  }
+
+  /* A planta é um mapa: ocupa a largura toda e abre ampliada em outra aba. */
+  .planta img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--white);
+  }
+
+  /* ---------- O separador de cada feira ---------- */
+  .faixa {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 108px;
+    margin-bottom: 26px;
+    padding: 20px clamp(20px, 2.4vw, 34px);
+    clip-path: var(--chamfer);
+    background: linear-gradient(104deg, #123a4e 0%, var(--petrol) 58%, #0a6b86 100%);
+    color: var(--white);
+  }
+
+  /* O grupo da Expo eVTOL é o da casa: fundo mais escuro e fio verde. */
+  .grupo--evtol .faixa {
+    background: linear-gradient(104deg, #0a2230 0%, #123a4e 54%, var(--petrol) 100%);
+    box-shadow: inset 0 -4px 0 var(--green);
+  }
+
+  .faixa__fundo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .faixa__texto {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .faixa__olho {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.22em;
+    color: var(--mint);
+  }
+
+  .faixa__titulo {
+    font-size: clamp(20px, 2.1vw, 30px);
+    font-weight: 900;
+    line-height: 1.12;
+  }
+
+  /* ---------- O índice de expositores ---------- */
+  /* Colunas de texto, não grade: cada verbete ocupa só a altura de que
+     precisa, então um nome de duas linhas não abre buraco na coluna vizinha. */
+  .indice {
+    columns: 2;
+    column-gap: 52px;
+  }
+
+  .verbete {
+    break-inside: avoid;
+    padding: 9px 0;
+    border-bottom: 1px dotted var(--line);
+  }
+
+  /* A guia pontilhada cresce e empurra o estande para a direita. */
+  .verbete__linha {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .verbete__nome {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--navy);
+  }
+
+  /* No lugar da palavra "site", a seta que sai da moldura: a linha fica só
+     com o nome do expositor e o número do estande. O nome acessível do link
+     vai no aria-label, já que o ícone não tem texto. */
+  .verbete__site {
+    flex: 0 0 auto;
+    /* Na primeira linha, como o número do estande: num nome de duas
+       linhas o ícone centralizado ficaria solto no meio. */
+    align-self: flex-start;
+    display: inline-flex;
+    padding: 2px 3px;
+    color: var(--petrol);
+    transition: color 0.15s ease;
+  }
+
+  .verbete__site svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .verbete__site:hover {
+    color: var(--green);
+  }
+
+  .verbete__site:focus-visible {
+    outline: 2px solid var(--petrol);
+    outline-offset: 1px;
+    border-radius: 3px;
+  }
+
+  .verbete__guia {
+    flex: 1 1 auto;
+    min-width: 14px;
+    height: 0;
+    border-bottom: 1px dotted var(--line);
+    transform: translateY(-3px);
+  }
+
+  .verbete__estande {
+    flex: 0 0 auto;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--petrol);
+  }
+
+  .grupo--evtol .verbete__estande {
+    padding: 1px 7px;
+    background: var(--mint-bg);
+    color: #1d6b4e;
+  }
+
+  /* As representadas são informação secundária: linha própria, menor. */
+  .verbete__marcas {
+    display: block;
+    margin-top: 2px;
+    padding-right: 48px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--text);
+  }
+
+  @media (max-width: 900px) {
+    .indice {
+      columns: 1;
+    }
+
+    .faixa {
+      min-height: 0;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+    }
+
+    .faixa__fundo {
+      opacity: 0.6;
+    }
+  }
+</style>
