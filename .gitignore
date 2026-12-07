@@ -2,3 +2,8 @@ node_modules/
 dist/
 .astro/
 .DS_Store
+
+# Página exportada do Jotform, guardada só como referência do formulário
+# "QUERO EXPOR" — o que o site usa está em src/pages/quero-ser-expositor/
+# e em public/assets/jotform/.
+/form.html
