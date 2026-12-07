@@ -7,6 +7,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import TopBar from '../../components/TopBar.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
 import TransportIcon from '../../components/shapes/TransportIcon.astro';
 
 const mapaEmbed =
@@ -63,10 +64,10 @@ const numeros = (texto) => texto.replace(/(\d+ km|\d+ minutos)/g, '<b>$1</b>');
   <Header />
 
   <main>
+    <PageHero titulo="Onde será o Expo eVTOL 2027?" />
+
     <section class="page">
       <div class="container page__inner">
-        <h1 class="page__title">Onde será o Expo eVTOL 2027?</h1>
-
         <div class="prose">
           <p class="prose__destaque">
             <b>
@@ -153,7 +154,7 @@ const numeros = (texto) => texto.replace(/(\d+ km|\d+ minutos)/g, '<b>$1</b>');
 
 <style>
   .page {
-    padding: clamp(48px, 6vw, 88px) var(--gutter);
+    padding: clamp(36px, 4.6vw, 68px) var(--gutter) clamp(48px, 6vw, 88px);
   }
 
   .page__inner {
@@ -161,25 +162,6 @@ const numeros = (texto) => texto.replace(/(\d+ km|\d+ minutos)/g, '<b>$1</b>');
     flex-direction: column;
     gap: clamp(28px, 3.5vw, 44px);
     max-width: var(--container);
-  }
-
-  .page__title {
-    font-size: clamp(30px, 4vw, 50px);
-    font-weight: 900;
-    line-height: 1.05;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--navy);
-  }
-
-  .page__title::after {
-    content: '';
-    display: block;
-    width: 88px;
-    height: 10px;
-    margin-top: 18px;
-    background: var(--green);
-    transform: skewX(-35deg);
   }
 
   .prose {

@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import TopBar from '../../components/TopBar.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
 
 // Cada linha do time é "Nome | Cargo – email", como na origem.
 const time = [
@@ -29,10 +30,10 @@ const time = [
   <Header />
 
   <main>
+    <PageHero titulo="Quem Somos" />
+
     <section class="page">
       <div class="container page__inner">
-        <h1 class="page__title">Quem Somos</h1>
-
         <div class="prose">
           <p>
             A MundoGEO, fundada em 1998, tem o propósito de promover conexões, inovações e gerar
@@ -97,7 +98,7 @@ const time = [
 
 <style>
   .page {
-    padding: clamp(48px, 6vw, 88px) var(--gutter);
+    padding: clamp(36px, 4.6vw, 68px) var(--gutter) clamp(48px, 6vw, 88px);
   }
 
   .page__inner {
@@ -105,25 +106,6 @@ const time = [
     flex-direction: column;
     gap: clamp(28px, 3.5vw, 44px);
     max-width: 900px;
-  }
-
-  .page__title {
-    font-size: clamp(34px, 4.4vw, 54px);
-    font-weight: 900;
-    line-height: 1.05;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--navy);
-  }
-
-  .page__title::after {
-    content: '';
-    display: block;
-    width: 88px;
-    height: 10px;
-    margin-top: 18px;
-    background: var(--green);
-    transform: skewX(-35deg);
   }
 
   .prose {

@@ -9,6 +9,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import TopBar from '../../components/TopBar.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
 import Button from '../../components/Button.astro';
 import Evtol from '../../components/shapes/Evtol.astro';
 import FlightRoute from '../../components/shapes/FlightRoute.astro';
@@ -37,10 +38,10 @@ const listas = [contempla, beneficios];
   <Header />
 
   <main>
+    <PageHero titulo="Programação" />
+
     <section class="page">
       <div class="container page__inner">
-        <h1 class="page__title">Programação</h1>
-
         <p class="ficha">
           <span>15 a 17 de junho de 2027</span>
           <i aria-hidden="true"></i>
@@ -227,7 +228,7 @@ const listas = [contempla, beneficios];
 
 <style>
   .page {
-    padding: clamp(48px, 6vw, 88px) var(--gutter) clamp(44px, 5vw, 72px);
+    padding: clamp(36px, 4.6vw, 68px) var(--gutter) clamp(44px, 5vw, 72px);
   }
 
   .page__inner {
@@ -235,25 +236,6 @@ const listas = [contempla, beneficios];
     flex-direction: column;
     gap: clamp(28px, 3.5vw, 44px);
     max-width: 1000px;
-  }
-
-  .page__title {
-    font-size: clamp(34px, 4.4vw, 54px);
-    font-weight: 900;
-    line-height: 1.05;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--navy);
-  }
-
-  .page__title::after {
-    content: '';
-    display: block;
-    width: 88px;
-    height: 10px;
-    margin-top: 18px;
-    background: var(--green);
-    transform: skewX(-35deg);
   }
 
   .ficha {

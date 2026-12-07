@@ -7,6 +7,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import TopBar from '../../components/TopBar.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
 import { pastEditions } from '../../data/site.js';
 ---
 
@@ -18,10 +19,10 @@ import { pastEditions } from '../../data/site.js';
   <Header />
 
   <main>
+    <PageHero titulo="Edições Anteriores" />
+
     <section class="page">
       <div class="container page__inner">
-        <h1 class="page__title">Edições Anteriores</h1>
-
         <ul class="grade">
           {
             pastEditions.map((ed) => (
@@ -73,7 +74,7 @@ import { pastEditions } from '../../data/site.js';
 
 <style>
   .page {
-    padding: clamp(48px, 6vw, 88px) var(--gutter);
+    padding: clamp(36px, 4.6vw, 68px) var(--gutter) clamp(48px, 6vw, 88px);
   }
 
   .page__inner {
@@ -81,25 +82,6 @@ import { pastEditions } from '../../data/site.js';
     flex-direction: column;
     gap: clamp(32px, 4vw, 52px);
     max-width: var(--container-wide);
-  }
-
-  .page__title {
-    font-size: clamp(34px, 4.4vw, 54px);
-    font-weight: 900;
-    line-height: 1.05;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--navy);
-  }
-
-  .page__title::after {
-    content: '';
-    display: block;
-    width: 88px;
-    height: 10px;
-    margin-top: 18px;
-    background: var(--green);
-    transform: skewX(-35deg);
   }
 
   /* Uma coluna por edição enquanto couber; abaixo disso, elas se empilham. */

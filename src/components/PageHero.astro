@@ -1,0 +1,82 @@
+---
+// Abertura das páginas internas: a faixa escura com o título, o mesmo bloco
+// que abre Fale Conosco e Quero ser Expositor. Quem usa só passa o título —
+// o fundo decorativo e a medida do texto vêm daqui, para as páginas não
+// voltarem a divergir uma da outra.
+//
+// O slot é para a linha de apoio que algumas aberturas têm (uma chamada, uma
+// ficha). O que vai nele é estilizado pela própria página, como qualquer
+// conteúdo passado a um componente.
+import FlightRoute from './shapes/FlightRoute.astro';
+import VertiportMark from './shapes/VertiportMark.astro';
+import Constellation from './shapes/Constellation.astro';
+import Telemetry from './shapes/Telemetry.astro';
+
+const { titulo } = Astro.props;
+---
+
+<section class="capa">
+  <span class="capa__fundo" aria-hidden="true">
+    <FlightRoute
+      line="#5FD6E8"
+      craft="transparent"
+      style="width: 720px; height: 210px; left: -90px; top: -36px; opacity: 0.28;"
+    />
+    <VertiportMark
+      color="#5FD6E8"
+      showV={false}
+      style="width: 380px; height: 380px; right: -60px; top: -130px; opacity: 0.16;"
+    />
+    <Constellation color="#7BE3A8" style="width: 280px; right: 16%; bottom: 6%; opacity: 0.24;" />
+    <Telemetry color="#5FD6E8" style="width: 104px; left: 6%; bottom: 12%; opacity: 0.32;" />
+  </span>
+
+  <div class="container capa__inner">
+    <h1 class="capa__titulo">{titulo}</h1>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .capa {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: clamp(44px, 5.6vw, 84px) var(--gutter);
+    background: linear-gradient(142deg, #0a2230 0%, #123a4e 54%, var(--petrol) 100%);
+    color: var(--white);
+  }
+
+  .capa__fundo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .capa__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(18px, 2.4vw, 28px);
+    max-width: 1000px;
+  }
+
+  .capa__titulo {
+    font-size: clamp(32px, 4.6vw, 58px);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .capa__titulo::after {
+    content: '';
+    display: block;
+    width: 88px;
+    height: 10px;
+    margin-top: 18px;
+    background: var(--green);
+    transform: skewX(-35deg);
+  }
+</style>
