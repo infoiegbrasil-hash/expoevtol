@@ -31,8 +31,8 @@ export const mainMenu = [
     href: '/feira/',
     items: [
       { label: 'Planta', href: '/feira/' },
-      { label: 'Expositores', href: '#' },
-      { label: 'Compre seu ingresso', href: '#' },
+      { label: 'Expositores', href: 'https://mundogeo.com/expositores/' },
+      { label: 'Compre seu ingresso', href: '/feira/participe/' },
       { label: 'Quero ser Expositor', href: '/quero-ser-expositor/' },
     ],
   },
@@ -40,8 +40,11 @@ export const mainMenu = [
     label: 'Programação',
     href: '/programacao/',
     items: [
-      { label: 'Air Mobility Summit Latam 2027', href: '#' },
-      { label: 'Curso: Imersão em Mobilidade Aérea Avançada', href: '#' },
+      { label: 'Air Mobility Summit Latam 2027', href: '/air-mobility-summit-latam-2027/' },
+      {
+        label: 'Curso: Imersão em Mobilidade Aérea Avançada',
+        href: '/curso-imersao-em-mobilidade-aerea-avancada/',
+      },
     ],
   },
   {
@@ -269,7 +272,7 @@ export const supportSectors = [
 export const ctaLinks = [
   { label: 'Planta da feira', href: '#' },
   { label: 'Quero ser Expositor', href: '/quero-ser-expositor/' },
-  { label: 'Compre seu ingresso', href: '#' },
+  { label: 'Compre seu ingresso', href: '/feira/participe/' },
 ];
 
 export const sitemap = [
