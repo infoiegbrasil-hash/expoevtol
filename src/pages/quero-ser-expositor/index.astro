@@ -1,0 +1,677 @@
+---
+// Página "Quero ser Expositor" — expoevtol.com/quero-ser-expositor/.
+// O título e a chamada vêm da origem; o resto da página é o formulário
+// "QUERO EXPOR" do Jotform (262783945092670).
+//
+// A integração é o formulário hospedado aqui, não um iframe. Do HTML que o
+// Jotform exporta ficaram: a tag <form> com action/method/name/id, os campos
+// ocultos de controle, e de cada campo o id, o name, as classes de validação
+// (validate[...], form-textbox, form-dropdown, mask-phone-number) e os
+// data-*. O esqueleto ul.form-section > li.form-line também ficou, porque é
+// nele que o JS deles pendura as mensagens de erro.
+//
+// Ficou de fora o CSS do Jotform: o formulário é estilizado aqui, com os
+// tokens do site. Também saíram as larguras fixas (style="width:310px") e o
+// data-ui-version="v2" dos dois últimos selects — esse atributo faz o
+// dropdownV2.js trocar o <select> por um widget que depende do CSS deles;
+// sem ele, ficam selects nativos, que no celular funcionam melhor.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopBar from '../../components/TopBar.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import FlightRoute from '../../components/shapes/FlightRoute.astro';
+import Evtol from '../../components/shapes/Evtol.astro';
+import VertiportMark from '../../components/shapes/VertiportMark.astro';
+import Telemetry from '../../components/shapes/Telemetry.astro';
+import { formulario, perfil, categoria, feiras, paises } from '../../data/quero-expor.js';
+
+// Os quatro campos de lista, na ordem da origem.
+const listas = [
+  { n: 17, name: 'q17_perfilDa', rotulo: 'Tipo de Empresa', opcoes: perfil },
+  { n: 34, name: 'q34_categoria', rotulo: 'Categoria', opcoes: categoria },
+  { n: 49, name: 'q49_qualFeira', rotulo: 'Qual feira tem interesse?', opcoes: feiras },
+  { n: 50, name: 'q50_qualFeira50', rotulo: 'País de origem', opcoes: paises },
+];
+
+// O JS do Jotform, na ordem em que a página deles carrega.
+const cdn = 'https://cdn.jotfor.ms/s';
+const scripts = [
+  `${cdn}/static/b294e561434/secure-message-bus.js`,
+  `${cdn}/static/b294e561434/static/prototype.forms.js`,
+  `${cdn}/static/b294e561434/static/jotform.forms.js`,
+  `${cdn}/static/b294e561434/js/vendor/maskedinput_5.0.9.min.js`,
+  `${cdn}/static/b294e561434/js/dropdownV2.js`,
+  `${cdn}/static/b294e561434/js/punycode-1.4.1.min.js`,
+  `${cdn}/umd/b294e561434/for-aria-notify-polyfill.js`,
+  `${cdn}/static/b294e561434/js/vendor/smoothscroll.min.js`,
+];
+// Fora da lista, de propósito: js/errorNavigation.js. É ele que monta o
+// resumo "Existem N erros nesta página…" com o botão "Ver Erros", que depende
+// do CSS do Jotform e aparecia cru. Os erros de cada campo continuam, porque
+// quem os escreve é o jotform.forms.js.
+---
+
+<BaseLayout
+  title="Quero ser Expositor – Expo eVTOL"
+  description="Entre em contato com nosso time comercial e reserve seu estande"
+>
+  <TopBar />
+  <Header />
+
+  <main>
+    <section class="capa">
+      <span class="capa__fundo" aria-hidden="true">
+        <FlightRoute
+          line="#5FD6E8"
+          craft="transparent"
+          style="width: 700px; height: 200px; left: -80px; top: -30px; opacity: 0.28;"
+        />
+        <Evtol
+          color="#7BE3A8"
+          glass="#CFF5E2"
+          fill="rgba(123, 227, 168, 0.12)"
+          style="width: 420px; right: -40px; bottom: -70px; transform: scaleX(-1) rotate(8deg); opacity: 0.3;"
+        />
+        <VertiportMark
+          color="#5FD6E8"
+          showV={false}
+          style="width: 360px; height: 360px; right: 280px; top: -130px; opacity: 0.16;"
+        />
+        <Telemetry color="#7BE3A8" style="width: 104px; left: 7%; bottom: 14%; opacity: 0.34;" />
+      </span>
+
+      <div class="container capa__inner">
+        <h1 class="capa__titulo">Quero ser Expositor</h1>
+        <p class="capa__chamada">Entre em contato com nosso time comercial e reserve seu estande</p>
+      </div>
+    </section>
+
+    <section class="area">
+      <div class="container area__inner">
+        <div class="painel">
+          <form
+            class="jotform-form"
+            onsubmit="return typeof testSubmitFunction !== 'undefined' && testSubmitFunction();"
+            action={formulario.acao}
+            method="post"
+            name={formulario.nome}
+            id={formulario.id}
+            accept-charset="utf-8"
+            autocomplete="on"
+          >
+            {/* Campos de controle do Jotform: saem como vieram. */}
+            <input type="hidden" name="formID" value={formulario.id} />
+            <input type="hidden" id="JWTContainer" value="" />
+            <input type="hidden" id="cardinalOrderNumber" value="" />
+            <input
+              type="hidden"
+              id="jsExecutionTracker"
+              name="jsExecutionTracker"
+              value={`build-date-${formulario.buildDate}`}
+            />
+            <input type="hidden" id="submitSource" name="submitSource" value="unknown" />
+            <input type="hidden" id="submitDate" name="submitDate" value="undefined" />
+            <input type="hidden" id="buildDate" name="buildDate" value={formulario.buildDate} />
+            <input type="hidden" name="uploadServerUrl" value="https://upload.jotform.com/upload" />
+            <input type="hidden" name="eventObserver" value="1" />
+
+            <div role="main" class="form-all">
+              <ul class="form-section page-section" role="presentation">
+                <li class="grupo" data-type="control_head" id="cid_33">
+                  <h2 class="grupo__titulo">Empresa</h2>
+                </li>
+
+                <li class="form-line campo jf-required" data-type="control_textbox" id="id_7">
+                  <label class="form-label form-label-top" id="label_7" for="input_7">
+                    Empresa<span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <div id="cid_7" class="form-input-wide jf-required" data-layout="half">
+                    <input
+                      type="text"
+                      id="input_7"
+                      name="q7_empresa"
+                      data-type="input-textbox"
+                      class="form-textbox validate[required]"
+                      data-defaultvalue=""
+                      data-component="textbox"
+                      aria-labelledby="label_7"
+                      required
+                      value=""
+                    />
+                  </div>
+                </li>
+
+                <li class="form-line campo" data-type="control_textbox" id="id_13">
+                  <label class="form-label form-label-top" id="label_13" for="input_13">CNPJ</label>
+                  <div id="cid_13" class="form-input-wide" data-layout="half">
+                    <input
+                      type="text"
+                      id="input_13"
+                      name="q13_cnpj"
+                      data-type="input-textbox"
+                      class="form-textbox validate[Fill Mask]"
+                      data-validation-custom-regex="^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$"
+                      data-defaultvalue=""
+                      data-masked="true"
+                      placeholder="00.000.000/0000-00"
+                      data-component="textbox"
+                      aria-labelledby="label_13"
+                      value=""
+                    />
+                  </div>
+                </li>
+
+                {
+                  listas.map((lista) => (
+                    <li
+                      class="form-line campo jf-required"
+                      data-type="control_dropdown"
+                      id={`id_${lista.n}`}
+                    >
+                      <label class="form-label form-label-top" id={`label_${lista.n}`} for={`input_${lista.n}`}>
+                        {lista.rotulo}
+                        <span class="form-required" aria-hidden="true">*</span>
+                      </label>
+                      <div id={`cid_${lista.n}`} class="form-input-wide jf-required" data-layout="half">
+                        <select
+                          class="form-dropdown validate[required]"
+                          id={`input_${lista.n}`}
+                          name={lista.name}
+                          data-component="dropdown"
+                          required
+                          aria-label={lista.rotulo}
+                        >
+                          {lista.opcoes.map((o) => (
+                            <option value={o.valor}>{o.texto}</option>
+                          ))}
+                        </select>
+                      </div>
+                    </li>
+                  ))
+                }
+
+                <li class="grupo" data-type="control_head" id="cid_35">
+                  <h2 class="grupo__titulo">Contato</h2>
+                </li>
+
+                <li class="form-line campo jf-required" data-type="control_textbox" id="id_36">
+                  <label class="form-label form-label-top" id="label_36" for="input_36">
+                    Nome<span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <div id="cid_36" class="form-input-wide jf-required" data-layout="half">
+                    <input
+                      type="text"
+                      id="input_36"
+                      name="q36_nome"
+                      data-type="input-textbox"
+                      class="form-textbox validate[required]"
+                      data-defaultvalue=""
+                      data-component="textbox"
+                      aria-labelledby="label_36"
+                      required
+                      value=""
+                    />
+                  </div>
+                </li>
+
+                <li class="form-line campo jf-required" data-type="control_textbox" id="id_37">
+                  <label class="form-label form-label-top" id="label_37" for="input_37">
+                    Sobrenome<span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <div id="cid_37" class="form-input-wide jf-required" data-layout="half">
+                    <input
+                      type="text"
+                      id="input_37"
+                      name="q37_sobrenome"
+                      data-type="input-textbox"
+                      class="form-textbox validate[required]"
+                      data-defaultvalue=""
+                      data-component="textbox"
+                      aria-labelledby="label_37"
+                      required
+                      value=""
+                    />
+                  </div>
+                </li>
+
+                <li class="form-line campo jf-required" data-type="control_email" id="id_5">
+                  <label class="form-label form-label-top" id="label_5" for="input_5">
+                    E-mail<span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <div id="cid_5" class="form-input-wide jf-required" data-layout="half">
+                    <span class="form-sub-label-container">
+                      <input
+                        type="email"
+                        id="input_5"
+                        name="q5_email"
+                        class="form-textbox validate[required, Email]"
+                        data-defaultvalue=""
+                        autocomplete="section-input_5 email"
+                        data-component="email"
+                        aria-labelledby="label_5 sublabel_input_5"
+                        required
+                        value=""
+                      />
+                      <label class="form-sub-label" for="input_5" id="sublabel_input_5">
+                        email@email.com
+                      </label>
+                    </span>
+                  </div>
+                </li>
+
+                <li class="form-line campo jf-required" data-type="control_phone" id="id_6">
+                  <label class="form-label form-label-top" id="label_6" for="input_6_full">
+                    Celular<span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <div id="cid_6" class="form-input-wide jf-required" data-layout="half">
+                    <span class="form-sub-label-container">
+                      <input
+                        type="tel"
+                        id="input_6_full"
+                        name="q6_numeroDe[full]"
+                        data-type="mask-number"
+                        class="mask-phone-number form-textbox validate[required, Fill Mask]"
+                        data-defaultvalue=""
+                        autocomplete="section-input_6 tel"
+                        data-masked="true"
+                        placeholder="(00) 00000-0000"
+                        data-component="phone"
+                        aria-label="Celular"
+                        aria-labelledby="label_6 input_6_full_label"
+                        required
+                        value=""
+                      />
+                    </span>
+                    <span id="input_6_full_label" class="visually-hidden">Format: (00) 00000-0000.</span>
+                  </div>
+                </li>
+
+                <li class="form-line campo" data-type="control_phone" id="id_38">
+                  <label class="form-label form-label-top" id="label_38" for="input_38_full">
+                    Telefone (opcional)
+                  </label>
+                  <div id="cid_38" class="form-input-wide" data-layout="half">
+                    <span class="form-sub-label-container">
+                      <input
+                        type="tel"
+                        id="input_38_full"
+                        name="q38_telefoneopcional[full]"
+                        data-type="mask-number"
+                        class="mask-phone-number form-textbox validate[Fill Mask]"
+                        data-defaultvalue=""
+                        autocomplete="section-input_38 tel-national"
+                        data-masked="true"
+                        placeholder="(00) 0000-0000"
+                        data-component="phone"
+                        aria-label="Telefone (opcional)"
+                        aria-labelledby="label_38 input_38_full_label"
+                        value=""
+                      />
+                    </span>
+                    <span id="input_38_full_label" class="visually-hidden">Format: (00) 0000-0000.</span>
+                  </div>
+                </li>
+
+                <li class="form-line campo campo--inteiro jf-required" data-type="control_radio" id="id_45">
+                  <label class="form-label form-label-top" id="label_45" for="input_45_0">
+                    ACEITO RECEBER COMUNICAÇÕES (LGPD)<span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <div id="cid_45" class="form-input-wide jf-required" data-layout="full">
+                    <div
+                      class="form-single-column"
+                      role="radiogroup"
+                      aria-required="true"
+                      aria-labelledby="label_45"
+                      data-component="radio"
+                    >
+                      <span class="form-radio-item">
+                        <input
+                          type="radio"
+                          class="form-radio validate[required]"
+                          id="input_45_0"
+                          name="q45_aceitoReceber45"
+                          aria-labelledby="label_input_45_0"
+                          value="ACEITO"
+                        />
+                        <label id="label_input_45_0" for="input_45_0">ACEITO</label>
+                      </span>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="form-line campo campo--inteiro" data-type="control_button" id="id_39">
+                  <div id="cid_39" class="form-input-wide" data-layout="full">
+                    <div class="form-buttons-wrapper">
+                      <button
+                        id="input_39"
+                        type="submit"
+                        class="form-submit-button submit-button jf-form-buttons"
+                        data-component="button"
+                        data-content=""
+                      >
+                        Enviar
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M5 12h14M13 6l6 6-6 6"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </li>
+
+                {/* Armadilha de robô do Jotform: fica escondida e precisa chegar vazia. */}
+                <li class="armadilha">
+                  Should be Empty: <input type="text" name="website" value="" />
+                </li>
+              </ul>
+            </div>
+
+            <input type="hidden" class="simple_spc" id="simple_spc" name="simple_spc" value={formulario.id} />
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  {/* Configuração que o JS do Jotform lê ao carregar, antes dos arquivos
+      deles. A ordem dos scripts é a mesma da página do Jotform, e a nossa
+      configuração do formulário fecha a fila. */}
+  <script is:inline>
+    window.enableEventObserver = true;
+    window.enableDateFieldSelectInputs = false;
+    window.CDN = 'https://cdn.jotfor.ms/';
+    window.umdRootPath = 'https://cdn.jotfor.ms/s/umd/b294e561434/';
+    window.staticRootPath = 'https://cdn.jotfor.ms/s/static/b294e561434/';
+    window['__jfrouter'] = [{ ACTIVE_APP: 'for-form-render', REVISION_HASH: 'b294e561434' }];
+  </script>
+  {scripts.map((src) => <script is:inline src={src}></script>)}
+  <script is:inline src="/assets/jotform/quero-expor.js"></script>
+</BaseLayout>
+
+<style>
+  /* ---------- Abertura ---------- */
+  .capa {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: clamp(44px, 5.6vw, 84px) var(--gutter);
+    background: linear-gradient(142deg, #0a2230 0%, #123a4e 54%, var(--petrol) 100%);
+    color: var(--white);
+  }
+
+  .capa__fundo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .capa__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    max-width: 1000px;
+  }
+
+  .capa__titulo {
+    font-size: clamp(32px, 4.6vw, 58px);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .capa__titulo::after {
+    content: '';
+    display: block;
+    width: 88px;
+    height: 10px;
+    margin-top: 18px;
+    background: var(--green);
+    transform: skewX(-35deg);
+  }
+
+  .capa__chamada {
+    max-width: 44ch;
+    font-size: clamp(17px, 1.8vw, 23px);
+    font-weight: 900;
+    line-height: 1.35;
+  }
+
+  /* ---------- O painel do formulário ---------- */
+  .area {
+    padding: clamp(36px, 4.6vw, 68px) var(--gutter) clamp(44px, 5.4vw, 80px);
+    background: var(--mist);
+  }
+
+  .area__inner {
+    max-width: 920px;
+  }
+
+  .painel {
+    padding: clamp(24px, 3.4vw, 46px);
+    clip-path: var(--chamfer);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* ---------- A grade dos campos ---------- */
+  .form-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 22px) clamp(16px, 2.2vw, 26px);
+  }
+
+  .grupo,
+  .campo--inteiro {
+    grid-column: 1 / -1;
+  }
+
+  .grupo {
+    margin-top: 10px;
+  }
+
+  .form-section > .grupo:first-child {
+    margin-top: 0;
+  }
+
+  .grupo__titulo {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(18px, 1.8vw, 22px);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--petrol);
+  }
+
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .armadilha {
+    display: none;
+  }
+
+  /* ---------- Rótulos e controles ---------- */
+  .form-label {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+
+  .form-required {
+    margin-left: 3px;
+    color: var(--green);
+  }
+
+  .form-sub-label-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .form-sub-label {
+    font-size: 12.5px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text);
+  }
+
+  .form-textbox,
+  .form-dropdown {
+    width: 100%;
+    min-height: 50px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    font: inherit;
+    font-size: 15.5px;
+    color: var(--navy);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .form-textbox::placeholder {
+    color: #9aaab6;
+  }
+
+  .form-textbox:hover,
+  .form-dropdown:hover {
+    border-color: #b4c9d4;
+  }
+
+  .form-textbox:focus,
+  .form-dropdown:focus {
+    outline: none;
+    border-color: var(--petrol);
+    box-shadow: 0 0 0 3px rgba(0, 95, 126, 0.18);
+  }
+
+  /* A seta do select é desenhada aqui, já que o CSS do Jotform não entra. */
+  .form-dropdown {
+    appearance: none;
+    padding-right: 44px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23005f7e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 15px 15px;
+    cursor: pointer;
+  }
+
+  /* ---------- LGPD ---------- */
+  .form-single-column {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+
+  .form-radio-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+  }
+
+  .form-radio {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--green);
+    cursor: pointer;
+  }
+
+  .form-radio-item label {
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    color: var(--navy);
+    cursor: pointer;
+  }
+
+  /* ---------- Botão ---------- */
+  .form-buttons-wrapper {
+    display: flex;
+    margin-top: 6px;
+  }
+
+  .form-submit-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 0 30px;
+    border: 0;
+    background: var(--green);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    clip-path: var(--chamfer);
+    transition: filter 0.2s ease, transform 0.2s ease;
+  }
+
+  .form-submit-button svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .form-submit-button:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+  }
+
+  .form-submit-button:active {
+    transform: translateY(0);
+  }
+
+  /* ---------- Erros ----------
+     Quem escreve estas marcas é o JS do Jotform: ele põe .form-line-error na
+     linha e injeta um .form-error-message. Como o CSS deles não entra, o
+     estado de erro é desenhado aqui. */
+  .form-line-error .form-textbox,
+  .form-line-error .form-dropdown {
+    border-color: #b4232a;
+    background: #fdf5f5;
+  }
+
+  .form-line-error .form-textbox:focus,
+  .form-line-error .form-dropdown:focus {
+    box-shadow: 0 0 0 3px rgba(180, 35, 42, 0.18);
+  }
+
+  .campo :global(.form-error-message) {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 0 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #b4232a;
+  }
+
+  .campo :global(.form-error-message .form-error-arrow) {
+    display: none;
+  }
+
+  @media (max-width: 680px) {
+    .form-section {
+      grid-template-columns: 1fr;
+    }
+
+    .painel {
+      clip-path: none;
+    }
+  }
+</style>
