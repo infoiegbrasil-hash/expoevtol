@@ -107,6 +107,11 @@ ul {
   gap: 40px;
 }
 
+/* Com a gaveta do menu aberta, a página atrás dela não rola. */
+body.menu-aberto {
+  overflow: hidden;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

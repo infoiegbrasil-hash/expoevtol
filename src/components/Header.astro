@@ -17,7 +17,7 @@ const menu = mainMenu.map((item) => ({
 }));
 ---
 
-<header class="header" id="topo">
+<header class="header" id="topo" data-header>
   <!-- Barra superior: data, cidade, links de apoio e idiomas -->
   <div class="utility">
     <div class="utility__inner">
@@ -60,15 +60,28 @@ const menu = mainMenu.map((item) => ({
       </a>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu-toggle>
-        <span class="menu-toggle__bars" aria-hidden="true"></span>
-        Menu
+        <span class="menu-toggle__caixa" aria-hidden="true">
+          <span class="menu-toggle__bars"><i></i><i></i><i></i></span>
+        </span>
+        <span class="visually-hidden">Menu</span>
       </button>
 
       <nav class="nav" id="menu-principal" aria-label="Principal" data-menu>
+        <!-- Cabeça da gaveta: só aparece quando o menu vira painel lateral. -->
+        <div class="nav__cabeca">
+          <span class="nav__cabeca-rotulo">Navegar</span>
+          <button class="nav__fechar" type="button" data-menu-close>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <path d="M6 6l12 12M18 6L6 18"></path>
+            </svg>
+            <span class="visually-hidden">Fechar menu</span>
+          </button>
+        </div>
+
         <ul class="nav__list">
           {
-            menu.map((item) => (
-              <li class:list={['nav__item', { 'nav__item--ativo': item.ativo }]}>
+            menu.map((item, i) => (
+              <li class:list={['nav__item', { 'nav__item--ativo': item.ativo }]} style={`--i:${i}`}>
                 <a class="nav__link" href={item.href} aria-current={item.aqui ? 'page' : undefined}>
                   {item.label}
                   {item.items.length > 0 && (
@@ -78,19 +91,35 @@ const menu = mainMenu.map((item) => ({
                   )}
                 </a>
                 {item.items.length > 0 && (
-                  <ul class="submenu">
-                    {item.items.map((sub) => (
-                      <li>
-                        <a
-                          href={sub.href}
-                          class:list={{ 'is-active': estaAberta(sub.href) }}
-                          aria-current={estaAberta(sub.href) ? 'page' : undefined}
-                        >
-                          {sub.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                  <>
+                    <button
+                      class="nav__expandir"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls={`submenu-${i}`}
+                      data-menu-expandir
+                    >
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 9l7 7 7-7" />
+                      </svg>
+                      <span class="visually-hidden">Abrir {item.label}</span>
+                    </button>
+                    <div class="nav__dobra" id={`submenu-${i}`}>
+                      <ul class="submenu">
+                        {item.items.map((sub) => (
+                          <li>
+                            <a
+                              href={sub.href}
+                              class:list={{ 'is-active': estaAberta(sub.href) }}
+                              aria-current={estaAberta(sub.href) ? 'page' : undefined}
+                            >
+                              {sub.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </>
                 )}
               </li>
             ))
@@ -105,6 +134,9 @@ const menu = mainMenu.map((item) => ({
       </nav>
     </div>
   </div>
+
+  <!-- Fundo escurecido atrás da gaveta. -->
+  <div class="veu" data-menu-close></div>
 
   <div class="header__rule" aria-hidden="true"></div>
 </header>
@@ -230,6 +262,11 @@ const menu = mainMenu.map((item) => ({
     margin-left: auto;
   }
 
+  .nav__cabeca,
+  .nav__expandir {
+    display: none;
+  }
+
   .nav__list {
     display: flex;
     flex-wrap: nowrap;
@@ -281,7 +318,8 @@ const menu = mainMenu.map((item) => ({
     transform: rotate(180deg);
   }
 
-  .submenu {
+  /* A dobra é a caixa do submenu: no desktop ela é o painel suspenso. */
+  .nav__dobra {
     position: absolute;
     top: 100%;
     left: -18px;
@@ -301,8 +339,8 @@ const menu = mainMenu.map((item) => ({
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
   }
 
-  .nav__item:hover .submenu,
-  .nav__item:focus-within .submenu {
+  .nav__item:hover .nav__dobra,
+  .nav__item:focus-within .nav__dobra {
     opacity: 1;
     visibility: visible;
     transform: none;
@@ -328,7 +366,7 @@ const menu = mainMenu.map((item) => ({
     font-weight: 900;
   }
 
-  /* Os dois botões andam juntos: no celular viram bloco, um sobre o outro. */
+  /* Os dois botões andam juntos: na gaveta viram bloco, um sobre o outro. */
   .nav__acoes {
     display: flex;
     align-items: center;
@@ -343,29 +381,73 @@ const menu = mainMenu.map((item) => ({
     white-space: nowrap;
   }
 
+  /* Botão do menu: bloco petróleo de cantos cortados, com o verde da marca
+     aparecendo nos dois cortes. O contorno de foco fica no botão, que não é
+     recortado — por isso a casca interna é que leva o chanfro. */
   .menu-toggle {
     display: none;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
     margin-left: auto;
-    padding: 0 16px;
-    border: 2px solid var(--navy);
+    padding: 0;
+    border: 0;
     background: none;
-    color: var(--navy);
-    font: inherit;
-    font-size: 13px;
-    font-weight: 900;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
     cursor: pointer;
   }
 
+  .menu-toggle__caixa {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    background: var(--green);
+    box-shadow: 0 10px 22px rgba(0, 95, 126, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
   .menu-toggle__bars {
-    width: 18px;
-    height: 2px;
-    background: currentColor;
-    box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 100%;
+    background: var(--petrol);
+    clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+    transition: background 0.2s ease;
+  }
+
+  .menu-toggle__bars i {
+    width: 24px;
+    height: 2.5px;
+    background: var(--white);
+    transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* A barra do meio é mais curta e se completa quando o botão recebe atenção. */
+  .menu-toggle__bars i:nth-child(2) {
+    width: 15px;
+  }
+
+  .menu-toggle:hover .menu-toggle__bars i:nth-child(2),
+  .menu-toggle:focus-visible .menu-toggle__bars i:nth-child(2) {
+    width: 24px;
+  }
+
+  .menu-toggle:hover .menu-toggle__caixa {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px rgba(0, 95, 126, 0.36);
+  }
+
+  .menu-toggle:active .menu-toggle__caixa {
+    transform: translateY(0);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-toggle__bars {
+    background: var(--navy);
+  }
+
+  .veu {
+    display: none;
   }
 
   .header__rule {
@@ -373,70 +455,235 @@ const menu = mainMenu.map((item) => ({
     background: linear-gradient(110deg, var(--green) 0%, var(--green) 30%, var(--petrol) 30%, var(--petrol) 100%);
   }
 
-  /* Telas menores: menu recolhido atrás do botão */
+  /* ===== Telas menores: o menu vira uma gaveta que entra pela direita ===== */
   @media (max-width: 1400px) {
-    .main__inner {
-      flex-wrap: wrap;
+    /* Com a gaveta aberta o cabeçalho passa à frente da faixa fixa do topo. */
+    .header.aberto {
+      z-index: 30;
     }
 
     .menu-toggle {
-      display: inline-flex;
+      display: block;
+    }
+
+    .veu {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: block;
+      background: rgba(5, 12, 22, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .header.aberto .veu {
+      opacity: 1;
+      pointer-events: auto;
     }
 
     .nav {
-      display: none;
-      flex-basis: 100%;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      width: min(380px, 88vw);
       flex-direction: column;
       align-items: stretch;
+      gap: 0;
       margin-left: 0;
-      padding: 8px 0 16px;
+      padding: 0;
+      background: linear-gradient(170deg, #22334b 0%, #111d2d 100%);
+      box-shadow: -18px 0 40px rgba(5, 12, 22, 0.35);
+      visibility: hidden;
+      transform: translateX(102%);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s;
     }
 
-    .nav.is-open {
+    .header.aberto .nav {
+      visibility: visible;
+      transform: none;
+    }
+
+    .nav__cabeca {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 10px 10px 20px;
     }
 
-    .nav__acoes {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 10px;
+    .nav__cabeca-rotulo {
+      color: #7f9bb0;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
     }
 
+    .nav__fechar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: none;
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .nav__fechar svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav__fechar:hover {
+      color: var(--green);
+    }
+
+    /* A lista rola sozinha; os botões ficam presos no pé da gaveta. */
     .nav__list {
-      flex-wrap: wrap;
+      flex: 1;
+      overflow-y: auto;
       flex-direction: column;
-      font-size: 13px;
-      letter-spacing: 0.08em;
+      flex-wrap: nowrap;
+      gap: 0;
+      padding-bottom: 8px;
+      font-size: inherit;
+      font-weight: inherit;
+      letter-spacing: normal;
+      text-transform: none;
     }
 
-    .nav :global(.btn) {
-      align-self: flex-start;
-      padding: 0 20px;
-      font-size: 13px;
-      letter-spacing: 0.14em;
-    }
-
+    /* Cada linha entra em cascata depois que o painel abre. */
     .nav__item {
-      border-top: 1px solid var(--line);
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      opacity: 0;
+      transform: translateX(26px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
-    .submenu {
+    .header.aberto .nav__item {
+      opacity: 1;
+      transform: none;
+      transition-delay: calc(130ms + var(--i) * 45ms);
+    }
+
+    .nav__link {
+      display: flex;
+      min-height: 54px;
+      padding: 0 60px 0 20px;
+      color: var(--white);
+      font-family: 'Barlow Condensed', var(--font-base);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: normal;
+    }
+
+    .nav__link svg {
+      display: none;
+    }
+
+    /* Página aberta: barra verde na lateral, no lugar da do desktop. */
+    .nav__item--ativo > .nav__link {
+      color: var(--mint);
+      box-shadow: inset 5px 0 0 var(--green);
+    }
+
+    .nav__item--ativo > .nav__link::after {
+      display: none;
+    }
+
+    /* Botão próprio para abrir o submenu, sem roubar o link da seção. */
+    .nav__expandir {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 54px;
+      border: 0;
+      border-left: 1px solid rgba(255, 255, 255, 0.09);
+      background: none;
+      color: var(--green);
+      cursor: pointer;
+    }
+
+    .nav__expandir svg {
+      width: 15px;
+      height: 15px;
+      transition: transform 0.3s ease;
+    }
+
+    .nav__expandir[aria-expanded='true'] svg {
+      transform: rotate(-180deg);
+    }
+
+    .nav__dobra {
       position: static;
+      display: grid;
+      grid-template-rows: 0fr;
       min-width: 0;
-      padding: 0 0 8px;
+      padding: 0;
+      background: none;
       border-top: 0;
       box-shadow: none;
       opacity: 1;
       visibility: visible;
       transform: none;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav__expandir[aria-expanded='true'] + .nav__dobra {
+      grid-template-rows: 1fr;
+    }
+
+    .submenu {
+      overflow: hidden;
     }
 
     .submenu a {
-      padding: 0 12px;
+      padding: 0 20px 0 32px;
+      color: #b9cdda;
+      font-size: 14.5px;
+      font-weight: 700;
     }
 
-    .nav__link svg {
-      display: none;
+    .submenu li:last-child a {
+      margin-bottom: 10px;
+    }
+
+    .submenu a:hover {
+      background: none;
+      color: var(--green);
+    }
+
+    .submenu a.is-active,
+    .submenu a.is-active:hover {
+      background: rgba(68, 178, 130, 0.16);
+      box-shadow: inset 4px 0 0 var(--green);
+      color: var(--mint);
+      font-weight: 900;
+    }
+
+    .nav__acoes {
+      display: grid;
+      gap: 9px;
+      padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    .nav :global(.btn) {
+      justify-content: center;
+      padding: 0 18px;
+      font-size: 12.5px;
+      letter-spacing: 0.12em;
     }
   }
 
