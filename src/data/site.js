@@ -51,9 +51,9 @@ export const mainMenu = [
     label: 'Eventos simultâneos',
     href: '#',
     items: [
-      { label: 'DroneShow Robotics', href: '#' },
-      { label: 'MundoGEO Connect', href: '#' },
-      { label: 'SpaceBR Show', href: '#' },
+      { label: 'DroneShow Robotics', href: 'https://droneshowla.com/' },
+      { label: 'MundoGEO Connect', href: 'https://mundogeoconnect.com/2027/' },
+      { label: 'SpaceBR Show', href: 'https://spacebrshow.com/' },
     ],
   },
   {
@@ -76,9 +76,16 @@ export const mainMenu = [
     ],
   },
   {
+    // Na origem este item leva a /area-do-cliente/, que ainda não foi
+    // migrada — por isso ele e "Certificados e Arquivos", que apontam para
+    // a mesma página, seguem em '#'.
     label: 'Área do Cliente',
     href: '#',
-    items: [],
+    items: [
+      { label: 'Fale Conosco', href: '/fale-conosco/' },
+      { label: 'Certificados e Arquivos', href: '#' },
+      { label: 'Política de Privacidade', href: 'https://mundogeo.com/privacidade/' },
+    ],
   },
 ];
 
@@ -287,14 +294,15 @@ export const sitemap = [
   { label: 'MundoGEO', href: 'https://mundogeo.com/', external: true },
 ];
 
+// As redes do rodapé, na ordem da origem. Todas abrem em aba nova, como lá.
 export const social = [
-  { label: 'Facebook', icon: 'facebook-f', href: '#' },
-  { label: 'Twitter', icon: 'x-twitter', href: '#' },
-  { label: 'Instagram', icon: 'instagram', href: '#' },
-  { label: 'LinkedIn', icon: 'linkedin-in', href: '#' },
-  { label: 'YouTube', icon: 'youtube', href: '#' },
-  { label: 'Threads', icon: 'threads', href: '#' },
-  { label: 'TikTok', icon: 'tiktok', href: '#' },
+  { label: 'Facebook', icon: 'facebook-f', href: 'https://facebook.com/expoevtol' },
+  { label: 'Twitter', icon: 'x-twitter', href: 'https://twitter.com/expoevtol' },
+  { label: 'Instagram', icon: 'instagram', href: 'https://instagram.com/expoevtol/' },
+  { label: 'LinkedIn', icon: 'linkedin-in', href: 'https://linkedin.com/company/expoevtol' },
+  { label: 'YouTube', icon: 'youtube', href: 'https://youtube.com/@expoevtol' },
+  { label: 'Threads', icon: 'threads', href: 'https://www.threads.net/@expoevtol' },
+  { label: 'TikTok', icon: 'tiktok', href: 'https://www.tiktok.com/@expoevtol' },
 ];
 
 export const contact = {
