@@ -11,6 +11,10 @@ import Constellation from './shapes/Constellation.astro';
 import Telemetry from './shapes/Telemetry.astro';
 import { event } from '../data/site.js';
 
+// titulo: opcional. Na home o vídeo vem sem título; nas páginas internas
+// ele encabeça a seção (ex.: "Veja como foi a feira de 2026").
+const { titulo } = Astro.props;
+
 const watchUrl = `https://www.youtube.com/watch?v=${event.youtubeId}`;
 
 // Faixas diagonais do fundo. 'l' é a largura em px; sem cor, a faixa é só o
@@ -111,6 +115,8 @@ const poeira = [
   </span>
 
   <div class="video__palco">
+    {titulo && <h2 class="video__titulo">{titulo}</h2>}
+
     <div class="mira">
       <span class="mira__fio" aria-hidden="true"></span>
       <div class="mira__tela" data-video={event.youtubeId}>
@@ -235,6 +241,28 @@ const poeira = [
     z-index: 3;
     max-width: 1000px;
     margin: 0 auto;
+  }
+
+  /* Só nas páginas internas: na home o vídeo entra sem título. */
+  .video__titulo {
+    margin-bottom: clamp(20px, 2.4vw, 32px);
+    font-size: clamp(26px, 3.2vw, 42px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--white);
+  }
+
+  .video__titulo::after {
+    content: '';
+    display: block;
+    width: 88px;
+    height: 10px;
+    margin: 16px auto 0;
+    background: var(--green);
+    transform: skewX(-35deg);
   }
 
   /* A moldura: painel escuro, fio fino aceso e os quatro cantos em esquadro */
