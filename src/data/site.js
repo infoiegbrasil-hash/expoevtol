@@ -282,18 +282,6 @@ export const ctaLinks = [
   { label: 'Compre seu ingresso', href: '/feira/participe/' },
 ];
 
-export const sitemap = [
-  { label: 'O Evento', href: '/evento/' },
-  { label: 'Feira', href: '/feira/' },
-  { label: 'Programação', href: '/programacao/' },
-  { label: 'Eventos simultâneos', href: '#' },
-  { label: 'Notícias', href: '/noticias/' },
-  { label: 'Newsletter', href: '/noticias/newsletter/' },
-  { label: 'Área do Cliente', href: '#' },
-  { label: 'Política de Privacidade', href: '#' },
-  { label: 'MundoGEO', href: 'https://mundogeo.com/', external: true },
-];
-
 // As redes do rodapé, na ordem da origem. Todas abrem em aba nova, como lá.
 export const social = [
   { label: 'Facebook', icon: 'facebook-f', href: 'https://facebook.com/expoevtol' },

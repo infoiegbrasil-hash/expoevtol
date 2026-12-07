@@ -1,6 +1,15 @@
 ---
+// Rodapé-mapa: a navegação inteira do cabeçalho aberta em colunas, uma por
+// seção de mainMenu. Quem chega ao fim da página alcança qualquer destino
+// sem voltar ao topo.
+//
+// O link externo do MundoGEO fica na base: ele era o único endereço do antigo
+// mapa do site que não está no menu.
 import Circuit from './shapes/Circuit.astro';
-import { event, sitemap, social, contact } from '../data/site.js';
+import { event, mainMenu, social, contact } from '../data/site.js';
+
+// Os três contatos, na ordem de sempre.
+const contatos = [contact.phone, contact.whatsapp, contact.email];
 ---
 
 <footer class="footer">
@@ -9,93 +18,70 @@ import { event, sitemap, social, contact } from '../data/site.js';
   <Circuit primary="#44B282" secondary="#B9F0D6" style="right: 0; top: 0; width: 300px; height: 171px; opacity: 0.4;" />
 
   <div class="container footer__inner">
-    <div class="footer__cols">
-      <!-- Marca, frase e redes sociais -->
-      <div class="footer__brand">
-        <img src="/assets/images/logo-expo-evtol-branco.png" alt="expo eVTOL" width="243" height="91" />
-        <p>
-          Mobilidade Aérea Avançada<br />
-          {event.dateLong} · São Paulo (SP)
-        </p>
-        <ul class="footer__social" aria-label="Redes sociais">
-          {
-            social.map((item) => (
-              <li>
-                <a href={item.href} aria-label={item.label} target="_blank" rel="noopener noreferrer">
-                  <img src={`/assets/images/social/${item.icon}.svg`} alt="" width="20" height="20" />
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-
-      <!-- Mapa do site -->
-      <nav class="footer__sitemap" aria-label="Mapa do site">
-        <ul>
-          {
-            sitemap.map((link) => (
-              <li>
-                <a href={link.href} rel={link.external ? 'noopener' : undefined}>
-                  {link.label}
-                  {link.external && (
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M7 17L17 7M9 7h8v8" />
-                    </svg>
-                  )}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-
-      <!-- Contato -->
-      <div class="footer__contact">
-        <h2>Entre em contato</h2>
-        <ul>
-          <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path>
-            </svg>
-            <a href={contact.phone.href}>{contact.phone.label}</a>
-          </li>
-          <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"></path>
-              <path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"></path>
-            </svg>
-            <a href={contact.whatsapp.href}>{contact.whatsapp.label}</a>
-          </li>
-          <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-              <path d="M3 7l9 6 9-6"></path>
-            </svg>
-            <a href={contact.email.href}>{contact.email.label}</a>
-          </li>
-          <li>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path>
-              <circle cx="12" cy="10" r="2.6"></circle>
-            </svg>
-            <span>{event.venue} –<br />{event.venueCity}</span>
-          </li>
-        </ul>
-      </div>
+    <!-- Marca, data e redes sociais -->
+    <div class="footer__topo">
+      <img src="/assets/images/logo-expo-evtol-branco.png" alt="expo eVTOL" width="243" height="91" />
+      <p class="footer__linha">
+        Mobilidade Aérea Avançada<br />
+        {event.dateLong} · {event.city}
+      </p>
+      <ul class="footer__social" aria-label="Redes sociais">
+        {
+          social.map((item) => (
+            <li>
+              <a href={item.href} aria-label={item.label} target="_blank" rel="noopener noreferrer">
+                <img src={`/assets/images/social/${item.icon}.svg`} alt="" width="20" height="20" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
 
+    <!-- O menu do cabeçalho, aberto -->
+    <nav class="footer__cols" aria-label="Mapa do site">
+      {
+        mainMenu.map((secao) => (
+          <div class="footer__col">
+            <h2 class="footer__secao">
+              <a href={secao.href}>{secao.label}</a>
+            </h2>
+            <ul class="footer__lista">
+              {secao.items.map((item) => (
+                <li>
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+
+    <!-- Contato e parceiros -->
     <div class="footer__bottom">
-      <div class="footer__legal">
-        <span>MundoGEO © 2026</span>
-        <span>
-          <a href="/localizacao/">Local do Evento</a> · <a href="#">Política de Privacidade</a>
-        </span>
+      <div class="footer__fala">
+        <ul class="footer__contact">
+          {contatos.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+        </ul>
+        <p class="footer__local">{event.venue} – {event.venueCity}</p>
       </div>
       <div class="footer__partners">
         <img src="/assets/images/logo-mundogeo-connect.png" alt="MundoGEO Connect" width="294" height="79" class="footer__mundogeo" />
         <img src="/assets/images/logo-ieg-brasil.webp" alt="IEG Brasil" width="262" height="170" class="footer__ieg" />
       </div>
+    </div>
+
+    <div class="footer__fecho">
+      <p class="footer__legal">
+        <span>MundoGEO © 2026</span>
+        <a href="https://mundogeo.com/" rel="noopener">
+          MundoGEO
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17L17 7M9 7h8v8"></path>
+          </svg>
+        </a>
+      </p>
       <a class="footer__top" href="#topo">
         Voltar ao topo
         <span>
@@ -112,7 +98,7 @@ import { event, sitemap, social, contact } from '../data/site.js';
   .footer {
     position: relative;
     overflow: hidden;
-    padding: 90px var(--gutter) 26px;
+    padding: 64px var(--gutter) 26px;
     background: var(--navy);
     color: var(--white);
   }
@@ -151,32 +137,28 @@ import { event, sitemap, social, contact } from '../data/site.js';
   .footer__inner {
     display: flex;
     flex-direction: column;
-    gap: 64px;
+    gap: 44px;
   }
 
-  .footer__cols {
+  /* ---------- Faixa da marca ---------- */
+  .footer__topo {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 48px 40px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 40px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
   }
 
-  .footer__brand {
-    flex: 1.36 1 300px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 30px;
-  }
-
-  .footer__brand > img {
+  .footer__topo > img {
     width: auto;
-    height: 88px;
+    height: 72px;
   }
 
-  .footer__brand p {
-    font-size: 18px;
+  .footer__linha {
+    font-size: 16px;
+    line-height: 1.5;
   }
 
   .footer__social {
@@ -186,8 +168,8 @@ import { event, sitemap, social, contact } from '../data/site.js';
   }
 
   .footer__social a {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -201,61 +183,81 @@ import { event, sitemap, social, contact } from '../data/site.js';
     border-color: var(--green);
   }
 
+  /* Os sete arquivos têm o viewBox colado no glifo, então a caixa quadrada
+     deixa todos do mesmo tamanho — nenhum sobra nem some ao lado do outro. */
   .footer__social img {
     width: 20px;
     height: 20px;
     object-fit: contain;
   }
 
-  .footer__sitemap {
-    flex: 1 1 220px;
+  /* ---------- As colunas do menu ---------- */
+  /* 240px por coluna dá quatro no desktop: as sete seções caem em 4 + 3.
+     Mais estreito que isso entram cinco e sobra uma linha de duas. */
+  .footer__cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 36px 28px;
+  }
+
+  .footer__col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
     min-width: 0;
   }
 
-  .footer__sitemap a {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 41px;
-    font-size: 18px;
+  /* Nome da seção: o condensado dos títulos do site, em verde-menta. */
+  .footer__secao {
+    font-family: var(--font-head);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mint);
   }
 
-  .footer__sitemap svg {
-    width: 12px;
-    height: 12px;
+  .footer__secao a {
+    color: inherit;
+  }
+
+  /* O nome já é verde-menta: no hover ele clareia, senão o link parado e o
+     link sob o mouse ficariam iguais. */
+  .footer__secao a:hover {
+    color: var(--white);
+  }
+
+  .footer__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  /* ---------- Contato e parceiros ---------- */
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 32px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .footer__fala {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
   }
 
   .footer__contact {
-    flex: 1.42 1 300px;
-    min-width: 0;
-  }
-
-  .footer__contact h2 {
-    padding-bottom: 28px;
-    font-size: 16px;
-    font-weight: 900;
-    color: var(--green);
-  }
-
-  .footer__contact ul {
     display: flex;
-    flex-direction: column;
-    gap: 18px;
-    font-size: 18px;
-  }
-
-  .footer__contact li {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-  }
-
-  .footer__contact svg {
-    flex-shrink: 0;
-    width: 20px;
-    height: 20px;
-    margin-top: 4px;
-    color: var(--green);
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    font-size: 15px;
   }
 
   .footer__contact a {
@@ -264,21 +266,9 @@ import { event, sitemap, social, contact } from '../data/site.js';
     overflow-wrap: anywhere;
   }
 
-  .footer__bottom {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px 32px;
-    padding-top: 22px;
-    border-top: 1px solid rgba(255, 255, 255, 0.28);
+  .footer__local {
     font-size: 14px;
-    line-height: 1.6;
-  }
-
-  .footer__legal {
-    display: flex;
-    flex-direction: column;
+    color: rgba(255, 255, 255, 0.72);
   }
 
   .footer__partners {
@@ -296,6 +286,37 @@ import { event, sitemap, social, contact } from '../data/site.js';
   .footer__ieg {
     width: auto;
     height: 54px;
+  }
+
+  /* ---------- Assinatura ---------- */
+  .footer__fecho {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 32px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 14px;
+  }
+
+  .footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 18px;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .footer__legal a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer__legal svg {
+    width: 12px;
+    height: 12px;
   }
 
   .footer__top {
