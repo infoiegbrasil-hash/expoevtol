@@ -12,7 +12,8 @@
   --mint: #b9f0d6;
   --mint-bg: #e3f5ec;
 
-  --font-base: 'Lato', Arial, Helvetica, sans-serif;
+  --font-base: 'Montserrat', Arial, Helvetica, sans-serif;
+  --font-head: 'Roboto Condensed', 'Montserrat', Arial, Helvetica, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   --gutter: clamp(20px, 5vw, 80px);
@@ -73,6 +74,19 @@ h3,
 p,
 ul {
   margin: 0;
+}
+
+/* Títulos em Roboto Condensed, corpo em Montserrat. O condensado fecha mais que a
+   Montserrat, então ganha um fio de entreletra; os componentes que definem a sua
+   continuam mandando. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-head);
+  letter-spacing: 0.015em;
 }
 
 ul {
