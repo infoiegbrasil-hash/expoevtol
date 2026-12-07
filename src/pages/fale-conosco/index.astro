@@ -1,0 +1,445 @@
+---
+// Página "Fale Conosco" — expoevtol.com/fale-conosco/.
+// Texto copiado literalmente da origem (src/data/fale-conosco.js) — não
+// reescrever. A origem é um bloco de texto corrido com <br>, sem hierarquia:
+// aqui os três canais diretos sobem para a abertura, que é o que quem chega
+// nesta página procura, e o recado da origem vira a frase de entrada. As duas
+// listas de pessoas ficam embaixo, cada uma com a sua seção — juntas num par
+// de colunas elas ficavam com alturas muito diferentes.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopBar from '../../components/TopBar.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import FlightRoute from '../../components/shapes/FlightRoute.astro';
+import Constellation from '../../components/shapes/Constellation.astro';
+import Telemetry from '../../components/shapes/Telemetry.astro';
+import VertiportMark from '../../components/shapes/VertiportMark.astro';
+import { equipe, imprensa, canais, endereco, recado } from '../../data/fale-conosco.js';
+
+const icones = ['email', 'telefone', 'whatsapp'];
+---
+
+<BaseLayout
+  title="Fale Conosco – Expo eVTOL"
+  description="Equipe MundoGEO, assessoria de imprensa e os canais de atendimento da Expo eVTOL."
+>
+  <TopBar />
+  <Header />
+
+  <main>
+    <!-- Abertura: o recado da origem e os três canais diretos -->
+    <section class="capa">
+      <span class="capa__fundo" aria-hidden="true">
+        <FlightRoute
+          line="#5FD6E8"
+          craft="transparent"
+          style="width: 720px; height: 210px; left: -90px; top: -36px; opacity: 0.28;"
+        />
+        <VertiportMark
+          color="#5FD6E8"
+          showV={false}
+          style="width: 380px; height: 380px; right: -60px; top: -130px; opacity: 0.16;"
+        />
+        <Constellation color="#7BE3A8" style="width: 280px; right: 16%; bottom: 6%; opacity: 0.24;" />
+        <Telemetry color="#5FD6E8" style="width: 104px; left: 6%; bottom: 12%; opacity: 0.32;" />
+      </span>
+
+      <div class="container capa__inner">
+        <h1 class="capa__titulo">Fale Conosco</h1>
+
+        <p class="capa__recado">{recado}</p>
+
+        <ul class="canais">
+          {
+            canais.map((c) => (
+              <li class={`canal canal--${c.tipo}`}>
+                <span class="canal__icone" aria-hidden="true">
+                  {c.tipo === 'whatsapp' && (
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.6.7.7-2.5-.2-.3A8 8 0 0 1 12 4zm-3.4 4c-.2 0-.5.1-.7.4-.2.3-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.6 4 3.5 2 .8 2.4.6 2.8.6.4 0 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.6-.3s-1.1-.6-1.3-.6c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-.9-.4-1.8-1.2-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5z" />
+                    </svg>
+                  )}
+                  {c.tipo === 'email' && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path d="m3 7 9 6 9-6" />
+                    </svg>
+                  )}
+                  {c.tipo === 'telefone' && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1.1 1A16 16 0 0 1 4 5.1 1 1 0 0 1 5 4z" />
+                    </svg>
+                  )}
+                </span>
+
+                <span class="canal__texto">
+                  <span class="canal__rotulo">{c.rotulo}</span>
+                  <span class="canal__valores">
+                    {c.valores.map((v, i) => (
+                      <>
+                        {i > 0 && <span class="canal__entre">{c.entre}</span>}
+                        <a
+                          href={v.href}
+                          target={v.href.startsWith('https') ? '_blank' : undefined}
+                          rel={v.href.startsWith('https') ? 'noopener noreferrer' : undefined}
+                        >
+                          {v.texto}
+                        </a>
+                      </>
+                    ))}
+                  </span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="endereco">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path>
+            <circle cx="12" cy="10" r="2.6"></circle>
+          </svg>
+          {endereco}
+        </p>
+      </div>
+    </section>
+
+    <!-- Equipe MundoGEO -->
+    <section class="equipe">
+      <div class="container equipe__inner">
+        <h2 class="secao__titulo">{equipe.titulo}</h2>
+
+        <ul class="pessoas">
+          {
+            equipe.pessoas.map((p) => (
+              <li class="pessoa">
+                <span class="pessoa__nome">{p.nome}</span>
+                <span class="pessoa__cargo">{p.cargo}</span>
+                <a class="elo" href={`mailto:${p.email}`}>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m3 7 9 6 9-6" />
+                  </svg>
+                  {p.email}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Assessoria de Imprensa -->
+    <section class="imprensa">
+      <div class="container imprensa__inner">
+        <h2 class="secao__titulo">{imprensa.titulo}</h2>
+
+        <div class="imprensa__grade">
+          <ul class="pessoas pessoas--duas">
+            {
+              imprensa.pessoas.map((p) => (
+                <li class="pessoa">
+                  <span class="pessoa__nome">{p.nome}</span>
+                  <a class="elo" href={`mailto:${p.email}`}>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path d="m3 7 9 6 9-6" />
+                    </svg>
+                    {p.email}
+                  </a>
+                  <a class="elo" href={p.whatsapp} target="_blank" rel="noopener noreferrer">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.6.7.7-2.5-.2-.3A8 8 0 0 1 12 4zm-3.4 4c-.2 0-.5.1-.7.4-.2.3-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.6 4 3.5 2 .8 2.4.6 2.8.6.4 0 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.6-.3s-1.1-.6-1.3-.6c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-.9-.4-1.8-1.2-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5z" />
+                    </svg>
+                    {p.telefone}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+
+          <p class="imprensa__geral">
+            <span class="imprensa__rotulo">{imprensa.emailRotulo}</span>
+            <a href={`mailto:${imprensa.email}`}>{imprensa.email}</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  /* ---------- Abertura ---------- */
+  .capa {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: clamp(44px, 5.6vw, 84px) var(--gutter);
+    background: linear-gradient(142deg, #0a2230 0%, #123a4e 54%, var(--petrol) 100%);
+    color: var(--white);
+  }
+
+  .capa__fundo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .capa__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(18px, 2.4vw, 28px);
+    max-width: 1000px;
+  }
+
+  .capa__titulo {
+    font-size: clamp(32px, 4.6vw, 58px);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .capa__titulo::after {
+    content: '';
+    display: block;
+    width: 88px;
+    height: 10px;
+    margin-top: 18px;
+    background: var(--green);
+    transform: skewX(-35deg);
+  }
+
+  .capa__recado {
+    max-width: 44ch;
+    font-size: clamp(18px, 1.9vw, 24px);
+    font-weight: 900;
+    line-height: 1.35;
+  }
+
+  /* Os três canais diretos: o que quem chega aqui procura primeiro */
+  .canais {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: clamp(12px, 1.4vw, 18px);
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .canal {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px clamp(14px, 1.6vw, 20px);
+    clip-path: var(--chamfer);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(185, 240, 214, 0.28);
+  }
+
+  .canal__icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    background: rgba(123, 227, 168, 0.2);
+    color: var(--mint);
+  }
+
+  .canal--whatsapp .canal__icone {
+    background: var(--green);
+    color: var(--ink);
+  }
+
+  .canal__icone svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .canal__rotulo {
+    display: block;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(207, 245, 226, 0.75);
+  }
+
+  .canal__valores {
+    display: block;
+    margin-top: 3px;
+    font-size: clamp(14.5px, 1.1vw, 16px);
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  /* Os números não quebram no meio; a linha só cede no "e" entre eles. */
+  .canal__valores a {
+    color: var(--white);
+    white-space: nowrap;
+  }
+
+  .canal__valores a:hover {
+    color: var(--mint);
+  }
+
+  .canal__entre {
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 400;
+  }
+
+  .endereco {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .endereco svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    color: var(--green);
+  }
+
+  /* ---------- As duas listas de pessoas ---------- */
+  .equipe {
+    padding: clamp(42px, 5vw, 72px) var(--gutter);
+    background: var(--mist);
+  }
+
+  .imprensa {
+    padding: clamp(42px, 5vw, 72px) var(--gutter);
+  }
+
+  .equipe__inner,
+  .imprensa__inner {
+    max-width: 1000px;
+  }
+
+  .secao__titulo {
+    margin-bottom: clamp(22px, 2.8vw, 34px);
+    font-size: clamp(21px, 2.3vw, 29px);
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--navy);
+  }
+
+  .pessoas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(226px, 1fr));
+    gap: clamp(20px, 2.6vw, 34px) clamp(18px, 2.4vw, 32px);
+  }
+
+  .pessoas--duas {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  /* Cada pessoa abre com a barra inclinada da marca sobre um fio fino */
+  .pessoa {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+  }
+
+  .pessoa::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 38px;
+    height: 5px;
+    background: var(--green);
+    transform: skewX(-35deg);
+  }
+
+  .pessoa__nome {
+    font-size: clamp(16px, 1.3vw, 17.5px);
+    font-weight: 900;
+    line-height: 1.25;
+    color: var(--navy);
+  }
+
+  .pessoa__cargo {
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  /* Um link de contato: ícone pequeno e o endereço, que pode quebrar */
+  .elo {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-height: 30px;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--petrol);
+    overflow-wrap: anywhere;
+  }
+
+  .elo svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--green);
+  }
+
+  .elo:hover {
+    color: var(--navy);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .imprensa__grade {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(22px, 2.6vw, 32px);
+  }
+
+  /* O e-mail geral da assessoria, abaixo das duas pessoas */
+  .imprensa__geral {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+    padding: 14px clamp(16px, 1.8vw, 22px);
+    clip-path: var(--chamfer);
+    background: var(--mint-bg);
+    font-size: clamp(15px, 1.2vw, 17px);
+    font-weight: 700;
+  }
+
+  .imprensa__rotulo {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #1d6b4e;
+  }
+
+  .imprensa__geral a {
+    color: var(--petrol);
+    overflow-wrap: anywhere;
+  }
+
+  .imprensa__geral a:hover {
+    color: var(--navy);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>
