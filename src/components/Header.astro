@@ -69,7 +69,6 @@ const menu = mainMenu.map((item) => ({
       <nav class="nav" id="menu-principal" aria-label="Principal" data-menu>
         <!-- Cabeça da gaveta: só aparece quando o menu vira painel lateral. -->
         <div class="nav__cabeca">
-          <span class="nav__cabeca-rotulo">Navegar</span>
           <button class="nav__fechar" type="button" data-menu-close>
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
               <path d="M6 6l12 12M18 6L6 18"></path>
@@ -506,20 +505,11 @@ const menu = mainMenu.map((item) => ({
       transform: none;
     }
 
+    /* Só o fechar, encostado na direita. */
     .nav__cabeca {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 10px 10px 20px;
-    }
-
-    .nav__cabeca-rotulo {
-      color: #7f9bb0;
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
+      justify-content: flex-end;
+      padding: 10px 10px 6px;
     }
 
     .nav__fechar {
